@@ -39,8 +39,16 @@ namespace Yowol
         GameObject pausePanel, gameOverPanel, victoryPanel;
         TextMeshProUGUI victoryText;
         float shownHp = 1f;
+        // Guide callout (top-center message from 잿빛의 불 that does NOT stop the game)
+        CanvasGroup callout; TextMeshProUGUI calloutName, calloutBody; Image calloutPortrait;
+        Coroutine calloutRoutine;
+        // Red "enraged" film over the whole view (boss phase 2)
+        Image enrageFilm; Coroutine filmRoutine;
+        // Cutscene (full-screen stills)
+        Canvas cutCanvas; CanvasGroup cutGroup; Image cutBlack; Image[] cutImages; TextMeshProUGUI cutCaption;
 
         public bool DialogueOpen { get; private set; }
+        public bool CutsceneOpen { get; private set; }
         public bool Paused { get; private set; }
 
         public static GameUI Create()
@@ -134,6 +142,26 @@ namespace Yowol
                                         new Vector2(0, 1), new Vector2(0, 1), new Vector2(240, -76), new Vector2(1200, 130));
             dialoguePrompt = UIBuild.Text("Prompt", dlg, "[Space]", 22, new Color(1, 1, 1, 0.6f), TextAlignmentOptions.BottomRight,
                                           new Vector2(1, 0), new Vector2(1, 0), new Vector2(-24, 16), new Vector2(300, 30));
+
+            // ---------------- Guide callout (top center, game keeps running)
+            var co = UIBuild.Rect("GuideCallout", root, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -122), new Vector2(1240, 178));
+            callout = co.gameObject.AddComponent<CanvasGroup>(); callout.alpha = 0f; callout.blocksRaycasts = false;
+            UIBuild.Image("Back", co, a.white, new Color(0.06f, 0.05f, 0.06f, 0.8f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1240, 178));
+            UIBuild.Image("Line", co, a.white, new Color(0.78f, 0.76f, 0.74f, 0.75f), new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(1240, 3));
+            UIBuild.Image("LineBottom", co, a.white, new Color(1f, 0.25f, 0.25f, 0.6f), new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(1240, 2));
+            calloutPortrait = UIBuild.Image("Portrait", co, a.guidePortrait, Color.white, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(18, 0), new Vector2(132, 132), true);
+            calloutName = UIBuild.Text("Name", co, "", 28, new Color(0.82f, 0.82f, 0.86f), TextAlignmentOptions.TopLeft,
+                                       new Vector2(0, 1), new Vector2(0, 1), new Vector2(160, -12), new Vector2(900, 38), true);
+            calloutBody = UIBuild.Text("Body", co, "", 28, Color.white, TextAlignmentOptions.TopLeft,
+                                       new Vector2(0, 1), new Vector2(0, 1), new Vector2(160, -50), new Vector2(1050, 120));
+            calloutBody.richText = true;
+            calloutBody.outlineWidth = 0.15f;
+
+            // ---------------- Enraged film (sits behind the HUD)
+            enrageFilm = UIBuild.Image("EnrageFilm", root, CreateFilmSprite(), new Color(1f, 1f, 1f, 0f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
+            var frt = enrageFilm.rectTransform; frt.anchorMin = Vector2.zero; frt.anchorMax = Vector2.one; frt.sizeDelta = Vector2.zero;
+            enrageFilm.transform.SetAsFirstSibling();
+            enrageFilm.enabled = false;
 
             // ---------------- Panels
             pausePanel = Panel(root, "일시정지", new[] { ("계속하기", (Action)TogglePause), ("스테이지 다시 시작", (Action)(() => { TogglePause(); GameFlow.RestartStage(); })), ("타이틀로", (Action)(() => { TogglePause(); GameFlow.Load(GameFlow.Title); })) });
@@ -297,7 +325,7 @@ namespace Yowol
             if (bossHealth != null)
                 bossFill.fillAmount = Mathf.MoveTowards(bossFill.fillAmount, bossHealth.Ratio, Time.unscaledDeltaTime * 0.8f);
 
-            if (GameInput.PausePressed && !gameOverPanel.activeSelf && !victoryPanel.activeSelf && !DialogueOpen &&
+            if (GameInput.PausePressed && !gameOverPanel.activeSelf && !victoryPanel.activeSelf && !DialogueOpen && !CutsceneOpen &&
                 (pc == null || !pc.IsDead) && !ScreenFader.Instance.Busy)
                 TogglePause();
         }
@@ -420,6 +448,195 @@ namespace Yowol
             DialogueOpen = false;
             GameInput.Locked = Paused;
             if (!Paused) Time.timeScale = 1f;
+        }
+
+        // ---------------------------------------------------------------- guide callout (no pause)
+
+        /// <summary>
+        /// The guide (잿빛의 불) speaks in a box at the top center while the game keeps running.
+        /// Supports TMP rich text, e.g. "&lt;color=#FF3030&gt;왼쪽&lt;/color&gt;". Returns the time until the text is fully shown.
+        /// </summary>
+        public float GuideCallout(string speaker, string text, float hold = 3f, float charDelay = 0.03f)
+        {
+            if (calloutRoutine != null) StopCoroutine(calloutRoutine);
+            calloutName.text = speaker;
+            calloutPortrait.sprite = GameAssets.I.guidePortrait;
+            calloutPortrait.enabled = calloutPortrait.sprite != null;
+            float x = calloutPortrait.enabled ? 160f : 30f;
+            calloutName.rectTransform.anchoredPosition = new Vector2(x, -12);
+            calloutBody.rectTransform.anchoredPosition = new Vector2(x, -50);
+            calloutBody.text = text;
+            calloutBody.maxVisibleCharacters = 0;
+            calloutBody.ForceMeshUpdate();
+            int total = calloutBody.textInfo.characterCount;
+            calloutRoutine = StartCoroutine(CalloutRoutine(total, hold, charDelay));
+            return total * charDelay + 0.2f;
+        }
+
+        public void HideGuideCallout()
+        {
+            if (calloutRoutine != null) StopCoroutine(calloutRoutine);
+            calloutRoutine = StartCoroutine(FadeGroup(callout, callout.alpha, 0f, 0.25f));
+        }
+
+        IEnumerator CalloutRoutine(int total, float hold, float charDelay)
+        {
+            AudioHub.Sfx(GameAssets.I.sfxUiClick, 0.5f, 0f);
+            yield return FadeGroup(callout, callout.alpha, 1f, 0.2f);
+            float t = 0f;
+            while (calloutBody.maxVisibleCharacters < total)
+            {
+                t += Time.unscaledDeltaTime;
+                calloutBody.maxVisibleCharacters = Mathf.Min(total, Mathf.FloorToInt(t / Mathf.Max(0.001f, charDelay)));
+                yield return null;
+            }
+            yield return new WaitForSecondsRealtime(hold);
+            yield return FadeGroup(callout, 1f, 0f, 0.4f);
+            calloutRoutine = null;
+        }
+
+        // ---------------------------------------------------------------- enraged red film
+
+        /// <summary>Red tint over the whole view (stronger at the edges). strength 0 = off.</summary>
+        public void SetEnrageFilm(float strength, float fade = 0.6f)
+        {
+            if (filmRoutine != null) StopCoroutine(filmRoutine);
+            filmRoutine = StartCoroutine(FilmRoutine(strength, fade));
+        }
+
+        IEnumerator FilmRoutine(float to, float fade)
+        {
+            enrageFilm.enabled = true;
+            float from = enrageFilm.color.a;
+            for (float t = 0; t < fade; t += Time.unscaledDeltaTime)
+            {
+                enrageFilm.color = new Color(1f, 1f, 1f, Mathf.Lerp(from, to, t / fade));
+                yield return null;
+            }
+            enrageFilm.color = new Color(1f, 1f, 1f, to);
+            enrageFilm.enabled = to > 0.001f;
+            filmRoutine = null;
+        }
+
+        /// <summary>Soft red vignette: a light red wash in the middle, deeper red toward the edges.</summary>
+        static Sprite CreateFilmSprite()
+        {
+            const int w = 160, h = 90;
+            var tex = new Texture2D(w, h, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear, name = "EnrageFilm" };
+            var px = new Color32[w * h];
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    float dx = (x + 0.5f) / w * 2f - 1f, dy = (y + 0.5f) / h * 2f - 1f;
+                    float r = Mathf.Clamp01(Mathf.Sqrt(dx * dx * 0.8f + dy * dy * 0.9f));
+                    float edge = Mathf.SmoothStep(0.35f, 1.1f, r);
+                    float alpha = 0.13f + 0.42f * edge;          // centre ~13%, corners ~55%
+                    px[y * w + x] = new Color(0.85f, 0.04f, 0.06f, alpha);
+                }
+            tex.SetPixels32(px);
+            tex.Apply(false, true);
+            return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 100f);
+        }
+
+        // ---------------------------------------------------------------- cutscene (full-screen stills)
+
+        void EnsureCutsceneCanvas()
+        {
+            if (cutCanvas != null) return;
+            cutCanvas = UIBuild.Canvas("CutsceneCanvas", 150, transform);
+            var root = cutCanvas.transform;
+            var rt = UIBuild.Stretch("Cutscene", root);
+            cutGroup = rt.gameObject.AddComponent<CanvasGroup>();
+            cutGroup.blocksRaycasts = false;
+            cutBlack = rt.gameObject.AddComponent<Image>();
+            cutBlack.color = Color.black;
+            cutBlack.raycastTarget = false;
+            var stillsRoot = UIBuild.Stretch("Stills", rt);
+            cutImages = new Image[2];
+            for (int i = 0; i < 2; i++)
+            {
+                var irt = UIBuild.Stretch("Still" + i, stillsRoot);
+                var img = irt.gameObject.AddComponent<Image>();
+                img.raycastTarget = false;
+                img.preserveAspect = false;
+                var fit = irt.gameObject.AddComponent<AspectRatioFitter>();
+                fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+                fit.aspectRatio = 16f / 9f;
+                img.color = new Color(1, 1, 1, 0);
+                cutImages[i] = img;
+            }
+            // letterbox bars + caption
+            UIBuild.Image("BarTop", rt, GameAssets.I.white, Color.black, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(2400, 90));
+            UIBuild.Image("BarBottom", rt, GameAssets.I.white, Color.black, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(2400, 120));
+            cutCaption = UIBuild.Text("Caption", rt, "", 40, new Color(0.95f, 0.93f, 0.97f), TextAlignmentOptions.Center,
+                                      new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 22), new Vector2(1700, 80), true);
+            cutCaption.outlineWidth = 0.2f;
+            cutCanvas.gameObject.SetActive(false);
+        }
+
+        /// <summary>
+        /// Plays full-screen stills with cross-fades. The world is frozen (timeScale 0) and input is locked.
+        /// <paramref name="onCovered"/> runs while the screen is fully covered (swap sprites, move the boss, ...).
+        /// Space / Enter skips to the next still.
+        /// </summary>
+        public IEnumerator Cutscene(IList<Sprite> stills, IList<string> captions, float perImage = 1.7f, Action onCovered = null)
+        {
+            EnsureCutsceneCanvas();
+            CutsceneOpen = true;
+            GameInput.Locked = true;
+            Time.timeScale = 0f;
+            HideGuideCallout();
+            cutCanvas.gameObject.SetActive(true);
+            cutGroup.alpha = 0f;
+            cutCaption.text = "";
+            foreach (var img in cutImages) { img.color = new Color(1, 1, 1, 0); img.sprite = null; }
+            yield return FadeGroup(cutGroup, 0f, 1f, 0.45f);
+            onCovered?.Invoke();
+
+            int cur = 0;
+            int count = stills != null ? stills.Count : 0;
+            for (int i = 0; i < count; i++)
+            {
+                if (stills[i] == null) continue;
+                var next = cutImages[cur];
+                var prev = cutImages[1 - cur];
+                next.sprite = stills[i];
+                next.transform.SetAsLastSibling();      // inside "Stills": the new still draws over the previous one
+                string cap = captions != null && i < captions.Count ? captions[i] : "";
+                cutCaption.text = cap ?? "";
+                cutCaption.alpha = 0f;
+                const float xfade = 0.45f;
+                float hold = Mathf.Max(xfade, perImage);
+                for (float t = 0; t < hold; t += Time.unscaledDeltaTime)
+                {
+                    float k = Mathf.Clamp01(t / xfade);
+                    next.color = new Color(1, 1, 1, k);
+                    next.rectTransform.localScale = Vector3.one * Mathf.Lerp(1.0f, 1.06f, t / hold);   // slow push-in
+                    cutCaption.alpha = Mathf.Clamp01((t - 0.25f) / 0.35f);
+                    if (t > xfade && GameInput.AdvancePressed) break;
+                    yield return null;
+                }
+                next.color = Color.white;
+                prev.color = new Color(1, 1, 1, 0);
+                cur = 1 - cur;
+                yield return null;
+            }
+
+            // fade the last still to black, then reveal the game
+            var last = cutImages[1 - cur];
+            for (float t = 0; t < 0.4f; t += Time.unscaledDeltaTime)
+            {
+                last.color = new Color(1, 1, 1, 1f - t / 0.4f);
+                cutCaption.alpha = 1f - t / 0.4f;
+                yield return null;
+            }
+            last.color = new Color(1, 1, 1, 0);
+            cutCaption.text = "";
+            Time.timeScale = Paused ? 0f : 1f;
+            yield return FadeGroup(cutGroup, 1f, 0f, 0.6f);
+            cutCanvas.gameObject.SetActive(false);
+            CutsceneOpen = false;
+            GameInput.Locked = Paused || DialogueOpen;
         }
     }
 }

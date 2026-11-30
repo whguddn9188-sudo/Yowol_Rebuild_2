@@ -269,6 +269,65 @@
                 "x": 0.5,
                 "y": 0.5
             }
+        },
+        {
+            "name": "Boss2_Idle",
+            "library": "Boss2",
+            "sheet": "Boss/Phase2/Boss2_Idle_Sheet",
+            "cols": 6,
+            "rows": 5,
+            "start": 0,
+            "count": 30,
+            "loop": true,
+            "durations": [
+                0.067
+            ],
+            "ppu": 90.0,
+            "pivot": {
+                "x": 0.5,
+                "y": 0.758
+            }
+        },
+        {
+            "name": "Boss2_LaserSmall",
+            "library": "FX",
+            "sheet": "Boss/Phase2/Boss2_LaserSmall_Sheet",
+            "cols": 4,
+            "rows": 3,
+            "start": 0,
+            "count": 11,
+            "loop": false,
+            "durations": [
+                0.05
+            ],
+            "ppu": 28.6,
+            "pivot": {
+                "x": 0.03,
+                "y": 0.03
+            }
+        },
+        {
+            "name": "Boss2_LaserBig",
+            "library": "FX",
+            "sheet": "Boss/Phase2/Boss2_LaserBig_Sheet",
+            "cols": 8,
+            "rows": 7,
+            "start": 0,
+            "count": 52,
+            "loop": false,
+            "durations": [
+                0.035,
+                0.035,
+                0.035,
+                0.035,
+                0.035,
+                0.06
+            ],
+            "ppu": 28.6,
+            "pivot": {
+                "x": 0.03,
+                "y": 0.03
+            }
         }
     ],
     "spawns": [

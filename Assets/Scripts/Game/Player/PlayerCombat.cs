@@ -14,6 +14,9 @@ namespace Yowol
         public WeaponData[] weapons = new WeaponData[3];
         public int weaponIndex;
         public float attackBufferTime = 0.18f;
+        [Tooltip("Great sword E (반격): HP restored when the counter succeeds. A success also resets the cooldown; " +
+                 "a miss uses the full cooldown (GreatSword.asset → skill1Cooldown).")]
+        public int counterHeal = 20;
 
         public WeaponData Weapon => weapons[Mathf.Clamp(weaponIndex, 0, weapons.Length - 1)];
 
@@ -426,9 +429,11 @@ namespace Yowol
         // ---------------------------------------------------------------- Great sword
 
         // E: parry window. A blocked hit triggers a doubled counter strike.
+        // Success: +HP (counterHeal) and the cooldown is reset. Miss: full cooldown (7 s).
         IEnumerator GreatSwordParry()
         {
             var w = Weapon;
+            int slot = weaponIndex;
             OwnsAnimation = BlocksMovement = BlocksJump = BlocksTurning = true;
             MoveMultiplier = 0f;
             anim.SetFrame(w.attackClip, 0);
@@ -440,8 +445,18 @@ namespace Yowol
             parryActive = false;
             if (!parrySucceeded)
             {
+                // miss: the full cooldown set in TrySkill stays
                 yield return Wait(0.25f);
                 yield break;
+            }
+
+            // success: heal and reset the cooldown
+            readyAt[slot, 0] = Time.time;
+            if (counterHeal > 0 && !health.IsDead)
+            {
+                health.Heal(counterHeal);
+                Fx.Flash(transform.position + Vector3.up, new Color(0.45f, 1f, 0.6f), 4f, 1.6f, 0.4f);
+                SkillFx("CrossWave", transform.position + Vector3.up * 1.1f, false, 0.6f, 0f, new Color(0.55f, 1f, 0.65f, 0.85f));
             }
 
             // Counter attack

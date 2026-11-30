@@ -279,9 +279,9 @@ namespace Yowol.EditorTools
             sword.id = WeaponId.Sword; sword.displayName = "검";
             sword.icon = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Sprites/Ingame/Sword.png");
             sword.idleClip = "Sword_Idle"; sword.attackClip = "Sword_Attack"; sword.jumpClip = "Sword_Jump"; sword.jumpInPlaceClip = "Sword_JumpInPlace";
-            sword.damage = 15; sword.cooldown = 0.28f; sword.hitFrame = 1; sword.hitOffset = new Vector2(1.3f, 1.0f); sword.hitSize = new Vector2(2.5f, 1.9f);
+            sword.damage = 15; sword.cooldown = 0.28f; sword.hitFrame = 1; sword.hitOffset = new Vector2(1.9f, 1.0f); sword.hitSize = new Vector2(3.75f, 2.85f);   // x1.5 (was 1.3 / 2.5x1.9)
             sword.knockback = 3f; sword.lungeSpeed = 2.5f; sword.moveWhileAttacking = 0.25f;
-            sword.comboFx = new[] { "SwordSlash1", "SwordSlash2", "SwordSlash3" }; sword.fxScale = 1f; sword.fxOffset = new Vector2(1.2f, 1.0f);
+            sword.comboFx = new[] { "SwordSlash1", "SwordSlash2", "SwordSlash3" }; sword.fxScale = 1.5f; sword.fxOffset = new Vector2(1.8f, 1.0f);   // x1.5 (was 1 / 1.2)
             sword.skill1Name = "난무"; sword.skill1Cooldown = 18f; sword.skill1Hits = 10; sword.skill1Damage = 10;
             sword.skill2Name = "월광참"; sword.skill2Cooldown = 45f; sword.skill2Hits = 6; sword.skill2Damage = 38;
 
@@ -301,8 +301,8 @@ namespace Yowol.EditorTools
             gs.damage = 30; gs.cooldown = 0.45f; gs.hitFrame = 2; gs.hitOffset = new Vector2(1.5f, 1.1f); gs.hitSize = new Vector2(3.0f, 2.4f);
             gs.knockback = 5f; gs.lungeSpeed = 1.5f; gs.moveWhileAttacking = 0f;
             gs.comboFx = new[] { "GreatSlash" }; gs.fxScale = 1.1f; gs.fxOffset = new Vector2(1.3f, 1.0f);
-            gs.skill1Name = "반격"; gs.skill1Cooldown = 1.5f;
-            gs.skill2Name = "대지 분쇄"; gs.skill2Cooldown = 6f; gs.skill2Hits = 3; gs.skill2Damage = 100;
+            gs.skill1Name = "반격"; gs.skill1Cooldown = 7f;      // miss = 7 s, success resets it (PlayerCombat.GreatSwordParry)
+            gs.skill2Name = "대지 분쇄"; gs.skill2Cooldown = 14f; gs.skill2Hits = 3; gs.skill2Damage = 100;
 
             foreach (var w in new[] { sword, bow, gs }) EditorUtility.SetDirty(w);
             AssetDatabase.SaveAssets();

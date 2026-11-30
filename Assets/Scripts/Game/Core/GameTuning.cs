@@ -336,6 +336,12 @@ namespace Yowol
             d.animations.Add(new AnimDef { name = "Lantern_Projectile", library = "FX", sheet = L + "Lantern_Projectile_Sheet", cols = 4, rows = 3, start = 0, count = 12, loop = true, durations = new[] { 0.1f }, ppu = 240f, pivot = new Vector2(0.75f, 0.47f) });
             d.animations.Add(new AnimDef { name = "Lantern_FlameSweep", library = "FX", sheet = L + "Lantern_FlameSweep_Sheet", cols = 4, rows = 2, start = 0, count = 8, loop = false, durations = new[] { 0.06f, 0.06f, 0.06f, 0.09f, 0.09f, 0.09f, 0.1f, 0.35f }, ppu = 230f, pivot = new Vector2(0.5f, 0.5f) });
 
+            // Boss "혼돈" phase 2 (각성): new body sprite + the 2-stage purple laser of the phase 2 instant-kill pattern.
+            const string B = "Boss/Phase2/";
+            d.animations.Add(new AnimDef { name = "Boss2_Idle", library = "Boss2", sheet = B + "Boss2_Idle_Sheet", cols = 6, rows = 5, start = 0, count = 30, loop = true, durations = new[] { 0.067f }, ppu = 90f, pivot = new Vector2(0.5f, 0.758f) });
+            d.animations.Add(new AnimDef { name = "Boss2_LaserSmall", library = "FX", sheet = B + "Boss2_LaserSmall_Sheet", cols = 4, rows = 3, start = 0, count = 11, loop = false, durations = new[] { 0.05f }, ppu = 28.6f, pivot = new Vector2(0.03f, 0.03f) });
+            d.animations.Add(new AnimDef { name = "Boss2_LaserBig", library = "FX", sheet = B + "Boss2_LaserBig_Sheet", cols = 8, rows = 7, start = 0, count = 52, loop = false, durations = new[] { 0.035f, 0.035f, 0.035f, 0.035f, 0.035f, 0.06f }, ppu = 28.6f, pivot = new Vector2(0.03f, 0.03f) });
+
             d.spawns.Add(new SpawnDef { scene = "Stage1", enemy = "Lantern", x = 4f, y = -10.43f });
             d.spawns.Add(new SpawnDef { scene = "Stage1", enemy = "Lantern", x = 31.5f, y = -10.43f });
             d.spawns.Add(new SpawnDef { scene = "Stage2", enemy = "Lantern", x = 81f, y = -10.02f });
