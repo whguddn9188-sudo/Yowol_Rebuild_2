@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+using static Yowol.LanternTuning;
 
 namespace Yowol
 {
@@ -108,6 +109,18 @@ namespace Yowol
             "몸이 빛나며 기울면 곧 쏩니다. 점프로 피하거나, 대검 반격(E)으로 받아칠 수 있어요.",
         };
 
+        [Serializable]
+        public class BossTuning
+        {
+            [Header("Pattern weights (비중, 합이 100일 필요 없음)")]
+            public float laserWeight = 27f; // 레이저 비
+            public float fireWeight = 23f; // 화염구
+            public float homingWeight = 18f; // 유도 화염
+            public float chainWeight = 32f; // 사슬
+            [Range(0f, 0.95f)]
+            public float repeatAvoidChance = 0.7f; // 같은 패턴이 반복되어 나오지 않을 확률
+        }
+
         [Header("Projectile")]
         [Tooltip("Frame of Lantern_Attack on which the flame is released")]
         public int fireFrame = 1;
@@ -170,8 +183,9 @@ namespace Yowol
         public SkillFxTuning skillFx = new SkillFxTuning();
         public List<WeaponTuning> weapons = new List<WeaponTuning>();
         public LanternTuning lantern = new LanternTuning();
+        public BossTuning boss = new BossTuning();
         public List<AnimDef> animations = new List<AnimDef>();
-        public List<SpawnDef> spawns = new List<SpawnDef>();
+        public List<SpawnDef> spawns = new List<SpawnDef>(); 
     }
 
     public static class GameTuning
@@ -255,6 +269,8 @@ namespace Yowol
             d.skillFx ??= new SkillFxTuning();
             d.weapons ??= new List<WeaponTuning>();
             d.lantern ??= new LanternTuning();
+            d.boss ??= new BossTuning(); // Json에 Boss 칸이 없으면 기본값으로
+            d.boss.repeatAvoidChance = Mathf.Clamp(d.boss.repeatAvoidChance, 0f, 0.95f);
             d.animations ??= new List<AnimDef>();
             d.spawns ??= new List<SpawnDef>();
             if (d.skillFx.scale <= 0f) d.skillFx.scale = 1f;

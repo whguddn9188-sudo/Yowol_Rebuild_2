@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
+using static Yowol.LanternTuning;
 
 namespace Yowol
 {
@@ -220,12 +221,8 @@ namespace Yowol
                 int pick;
                 do
                 {
-                    float r = Random.value;
-                    if (r < 0.27f) pick = 0;
-                    else if (r < 0.5f) pick = 1;
-                    else if (r < 0.68f && flames.Count < 3) pick = 2;
-                    else pick = 3;
-                } while (pick == last && Random.value < 0.7f);
+                    pick = PickPattern();
+                } while (pick == last && Random.value < T.repeatAvoidChance); // 고친부분
                 last = pick;
 
                 busy = true;
@@ -248,6 +245,28 @@ namespace Yowol
             foreach (var t in transient) if (t != null) Destroy(t);
             transient.Clear();
             busy = false;
+        }
+
+        static BossTuning T => GameTuning.Data.boss; // 등불과 같은 방식
+
+        // 비중에 따라 패턴 번호(0~3)를 하나 고른다.
+        int PickPattern()
+        {
+            // 유도 화염은 이미 3개 이상 떠 있으면 후보에서 뺀다 (원래 규칙 유지)
+            float[] w = { T.laserWeight, T.fireWeight,
+                flames.Count < 3 ? T.homingWeight : 0f, T.chainWeight };
+
+            float total = 0f;
+            foreach (float x in w) total += x;
+            if (total <= 0f) return 0; // 전부 0이면 레이저로
+
+            float r = Random.value * total; // 0~ 합계 사이 랜덤
+            for (int i = 0; i < w.Length; i++)
+            {
+                if (r < w[i]) return i; // 이 구간에 걸렸으면 당첨
+                r -= w[i];      // 아니면 다음 구간으로
+            }
+            return w.Length - 1;
         }
 
         void PickPosition()

@@ -71,72 +71,79 @@
             "skill2Icon": "UI/SkillIcons/GreatSword_Q"
         }
     ],
-    "lantern": {
-        "maxHp": 90,
-        "contactDamage": 0,
-        "knockbackResist": 0.35,
-        "bodySize": {
-            "x": 1.0,
-            "y": 2.2
-        },
-        "hoverHeight": 0.3,
-        "bobAmplitude": 0.08,
-        "bobSpeed": 2.4,
-        "visualScale": 1.0,
-        "unlit": false,
-        "glowColor": {
-            "r": 0.35,
-            "g": 1.0,
-            "b": 0.9,
-            "a": 1.0
-        },
-        "glowIntensity": 0.9,
-        "glowRadius": 2.6,
-        "detectRange": 11.0,
-        "verticalSight": 3.5,
-        "attackRange": 9.0,
-        "preferredRange": 6.5,
-        "minRange": 3.5,
-        "moveSpeed": 1.6,
-        "retreatSpeed": 2.2,
-        "patrolSpeed": 0.6,
-        "patrolRange": 1.5,
-        "attackCooldown": 2.6,
-        "firstAttackDelay": 1.0,
-        "recoverTime": 0.35,
-        "heavyHitInterruptsWindup": true,
-        "windupTint": {
-            "r": 0.55,
-            "g": 1.0,
-            "b": 0.95,
-            "a": 1.0
-        },
-        "fireFrame": 1,
-        "muzzleOffset": {
-            "x": 0.65,
-            "y": 1.05
-        },
-        "flameOffset": {
-            "x": 0.35,
-            "y": 0.0
-        },
-        "flameScale": 1.0,
-        "projectileDamage": 10,
-        "projectileSpeed": 7.5,
-        "projectileLifetime": 2.6,
-        "projectileScale": 1.0,
-        "projectileHitSize": {
-            "x": 0.55,
-            "y": 0.45
-        },
-        "projectileKnockback": 3.0,
-        "aimAtPlayer": true,
-        "maxAimAngle": 20.0,
-        "introLines": [
-            "저건 등불 혼령이에요. 멀리서 청록 불꽃을 던져요!",
-            "몸이 빛나며 기울면 곧 쏩니다. 점프로 피하거나, 대검 반격(E)으로 받아칠 수 있어요."
-        ]
+  "lantern": {
+    "maxHp": 90,
+    "contactDamage": 0,
+    "knockbackResist": 0.35,
+    "bodySize": {
+      "x": 1.0,
+      "y": 2.2
     },
+    "hoverHeight": 0.3,
+    "bobAmplitude": 0.08,
+    "bobSpeed": 2.4,
+    "visualScale": 1.0,
+    "unlit": false,
+    "glowColor": {
+      "r": 0.35,
+      "g": 1.0,
+      "b": 0.9,
+      "a": 1.0
+    },
+    "glowIntensity": 0.9,
+    "glowRadius": 2.6,
+    "detectRange": 11.0,
+    "verticalSight": 3.5,
+    "attackRange": 9.0,
+    "preferredRange": 6.5,
+    "minRange": 3.5,
+    "moveSpeed": 1.6,
+    "retreatSpeed": 2.2,
+    "patrolSpeed": 0.6,
+    "patrolRange": 1.5,
+    "attackCooldown": 2.6,
+    "firstAttackDelay": 1.0,
+    "recoverTime": 0.35,
+    "heavyHitInterruptsWindup": true,
+    "windupTint": {
+      "r": 0.55,
+      "g": 1.0,
+      "b": 0.95,
+      "a": 1.0
+    },
+    "fireFrame": 1,
+    "muzzleOffset": {
+      "x": 0.65,
+      "y": 1.05
+    },
+    "flameOffset": {
+      "x": 0.35,
+      "y": 0.0
+    },
+    "flameScale": 1.0,
+    "projectileDamage": 10,
+    "projectileSpeed": 7.5,
+    "projectileLifetime": 2.6,
+    "projectileScale": 1.0,
+    "projectileHitSize": {
+      "x": 0.55,
+      "y": 0.45
+    },
+    "projectileKnockback": 3.0,
+    "aimAtPlayer": true,
+    "maxAimAngle": 20.0,
+    "introLines": [
+      "저건 등불 혼령이에요. 멀리서 청록 불꽃을 던져요!",
+      "몸이 빛나며 기울면 곧 쏩니다. 점프로 피하거나, 대검 반격(E)으로 받아칠 수 있어요."
+    ]
+  },
+  "boss": {
+    "laserWeight": 27.0,
+    "fireWeight": 23.0,
+    "homingWeight": 18.0,
+    "chainWeight": 32.0,
+    "repeatAvoidChance": 0.7
+  },
     "animations": [
         {
             "name": "Lantern_Idle",
