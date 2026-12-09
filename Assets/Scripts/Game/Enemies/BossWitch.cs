@@ -26,7 +26,8 @@ namespace Yowol
     ///    5 s later the big lasers hit every other zone and kill the player instantly.
     ///    No skull chain and no summons while it is being cast.
     /// </summary>
-    public class BossWitch : EnemyBase
+    // 기존 public class BossWitch : EnemyBase
+    public partial class BossWitch : EnemyBase
     {
         [Header("Arena")]
         public float arenaMinX = -8f;
