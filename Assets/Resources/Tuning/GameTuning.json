@@ -138,10 +138,10 @@
     ]
   },
   "boss": {
-    "laserWeight": 27.0,
-    "fireWeight": 23.0,
-    "homingWeight": 18.0,
-    "chainWeight": 32.0,
+    "laserWeight": 100.0,
+    "fireWeight": 0,
+    "homingWeight": 0,
+    "chainWeight": 0,
     "repeatAvoidChance": 0.7
   },
     "animations": [
