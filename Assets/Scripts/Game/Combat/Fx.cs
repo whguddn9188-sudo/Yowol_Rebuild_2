@@ -7,6 +7,7 @@ namespace Yowol
     public class Fx : MonoBehaviour
     {
         public const int DefaultOrder = 60;
+        public static int CreatedCount;     // 추가 : 지금까지 만든 이펙트 수
 
         SpriteAnimator anim;
         float killAt = -1f;
@@ -32,6 +33,7 @@ namespace Yowol
                 }
             }
             var go = new GameObject("FX_" + clip);
+            CreatedCount++; // 추가
             go.transform.SetParent(parent, true);
             go.transform.position = position;
             go.transform.rotation = Quaternion.Euler(0, 0, rotation);
