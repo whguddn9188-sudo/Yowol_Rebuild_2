@@ -21,6 +21,7 @@ namespace Yowol
         void ResetStats()
         {
             Fx.CreatedCount = 0;
+            Fx.ReusedCount = 0;
             startTime = Time.realtimeSinceStartup;
             startGc = System.GC.CollectionCount(0); // 지금까지의 청소 횟수
         }
@@ -30,11 +31,12 @@ namespace Yowol
             float elapsed = Time.realtimeSinceStartup - startTime;
             int gc = System.GC.CollectionCount(0) - startGc;
 
-            GUI.Box(new Rect(10, 10, 230, 95), "");
+            GUI.Box(new Rect(10, 10, 230, 115), "");
             GUI.Label(new Rect(20, 15, 220, 25), $"경과 시간: {elapsed:F0}초");
             GUI.Label(new Rect(20, 35, 220, 25), $"FX 생성 수: {Fx.CreatedCount}");
-            GUI.Label(new Rect(20, 55, 220, 25), $"GC 청소 횟수: {gc}");
-            if (GUI.Button(new Rect(20, 78, 80, 22), "리셋")) ResetStats();
+            GUI.Label(new Rect(20, 55, 220, 25), $"FX 재사용 수: {Fx.ReusedCount}");
+            GUI.Label(new Rect(20, 75, 220, 25), $"GC 청소 횟수: {gc}");
+            if (GUI.Button(new Rect(20, 98, 80, 22), "리셋")) ResetStats();
         }
     }
 }
