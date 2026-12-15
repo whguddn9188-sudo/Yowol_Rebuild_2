@@ -24,6 +24,8 @@ namespace Yowol
             Fx.ReusedCount = 0;
             startTime = Time.realtimeSinceStartup;
             startGc = System.GC.CollectionCount(0); // 지금까지의 청소 횟수
+            DamageNumber.CreatedCount = 0;
+            DamageNumber.ReusedCount = 0;
         }
 
         void OnGUI()
@@ -36,7 +38,9 @@ namespace Yowol
             GUI.Label(new Rect(20, 35, 220, 25), $"FX 생성 수: {Fx.CreatedCount}");
             GUI.Label(new Rect(20, 55, 220, 25), $"FX 재사용 수: {Fx.ReusedCount}");
             GUI.Label(new Rect(20, 75, 220, 25), $"GC 청소 횟수: {gc}");
-            if (GUI.Button(new Rect(20, 98, 80, 22), "리셋")) ResetStats();
+            GUI.Label(new Rect(20, 95, 220, 25), $"숫자 생성 수: {DamageNumber.CreatedCount}"); 
+            GUI.Label(new Rect(20, 115, 220, 25), $"숫자 재사용 수: {DamageNumber.ReusedCount}");
+            if (GUI.Button(new Rect(20, 138, 80, 22), "리셋")) ResetStats();
         }
     }
 }
