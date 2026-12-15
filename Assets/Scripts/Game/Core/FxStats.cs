@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 using UnityEngine;
 
 namespace Yowol
@@ -44,3 +45,4 @@ namespace Yowol
         }
     }
 }
+#endif
