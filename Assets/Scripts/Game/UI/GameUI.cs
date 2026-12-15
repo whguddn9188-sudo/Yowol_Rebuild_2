@@ -288,6 +288,11 @@ namespace Yowol
             es.transform.SetParent(null);
         }
 
+        // 매 프레임 같은 글자를 새로 만들지 않도록, 마지막으로 표시한 값을 기억해 둠.
+        int lastHp = -1, lastMaxHp = -1;
+        readonly int[] lastTimerSec = { -1, -1 };
+        PlayerCombat cachedCombat;
+
         // ---------------------------------------------------------------- update
 
         void Update()
@@ -298,8 +303,15 @@ namespace Yowol
                 var h = pc.Health;
                 shownHp = Mathf.MoveTowards(shownHp, h.Ratio, Time.unscaledDeltaTime * 1.5f);
                 hpFill.fillAmount = shownHp;
-                hpText.text = $"{h.Current} / {h.max}";
-                var combat = pc.GetComponent<PlayerCombat>();
+                if (h.Current != lastHp || h.max != lastMaxHp)
+                {
+                    lastHp = h.Current;
+                    lastMaxHp = h.max;
+                    hpText.SetText("{0} / {1}", (float)h.Current, (float)h.max);   // 박싱 - 새 문자열 없음
+                }
+                if (cachedCombat == null || cachedCombat.gameObject != pc.gameObject)
+                    cachedCombat = pc.GetComponent<PlayerCombat>();
+                var combat = cachedCombat;
                 if (!weaponIconsApplied) RefreshWeaponIcons(combat);
                 for (int i = 0; i < 3; i++)
                 {
@@ -317,7 +329,13 @@ namespace Yowol
                     float rem = combat.CooldownRemaining(i);
                     skillCooldown[i].fillAmount = ratio;
                     skillIcons[i].color = ratio > 0f ? new Color(dim, dim, dim, 1f) : Color.white;
-                    skillTimers[i].text = rem > 0.05f ? Mathf.CeilToInt(rem).ToString() : "";
+                    int sec = rem > 0.05f ? Mathf.CeilToInt(rem) : 0;
+                    if (sec != lastTimerSec[i])
+                    {
+                        lastTimerSec[i] = sec;
+                        if (sec > 0) skillTimers[i].SetText("{0}", (float)sec);
+                        else skillTimers[i].SetText("");
+                    }
                     skillNames[i].text = i == 0 ? w.skill1Name : w.skill2Name;
                 }
             }

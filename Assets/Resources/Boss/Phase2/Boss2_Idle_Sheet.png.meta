@@ -1,7 +1,97 @@
 fileFormatVersion: 2
-guid: 585941d0de1e44d0b4077fc3c44eb9af
+guid: 8f136042f11c8014d9827a7c3c43e251
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: 2496802960386950648
+    second: Boss2_Idle_Sheet_0
+  - first:
+      213: 2628269229995673232
+    second: Boss2_Idle_Sheet_1
+  - first:
+      213: 1719767282484159085
+    second: Boss2_Idle_Sheet_2
+  - first:
+      213: -849455890717942437
+    second: Boss2_Idle_Sheet_3
+  - first:
+      213: 4669158616921314248
+    second: Boss2_Idle_Sheet_4
+  - first:
+      213: 2377829527767602894
+    second: Boss2_Idle_Sheet_5
+  - first:
+      213: 5773774430233779965
+    second: Boss2_Idle_Sheet_6
+  - first:
+      213: 3643963355863487063
+    second: Boss2_Idle_Sheet_7
+  - first:
+      213: 2049378171511830869
+    second: Boss2_Idle_Sheet_8
+  - first:
+      213: 5405813955190249186
+    second: Boss2_Idle_Sheet_9
+  - first:
+      213: 6578198952935817475
+    second: Boss2_Idle_Sheet_10
+  - first:
+      213: -7299773827728696002
+    second: Boss2_Idle_Sheet_11
+  - first:
+      213: -4326218517754904695
+    second: Boss2_Idle_Sheet_12
+  - first:
+      213: 3998423753758472597
+    second: Boss2_Idle_Sheet_13
+  - first:
+      213: 4392444795413858254
+    second: Boss2_Idle_Sheet_14
+  - first:
+      213: -3668355759824972100
+    second: Boss2_Idle_Sheet_15
+  - first:
+      213: -5075388560749934852
+    second: Boss2_Idle_Sheet_16
+  - first:
+      213: 7636307423940546418
+    second: Boss2_Idle_Sheet_17
+  - first:
+      213: 1567224408985737012
+    second: Boss2_Idle_Sheet_18
+  - first:
+      213: 7797958646208213372
+    second: Boss2_Idle_Sheet_19
+  - first:
+      213: -8511955176676894614
+    second: Boss2_Idle_Sheet_20
+  - first:
+      213: -5724463353254504005
+    second: Boss2_Idle_Sheet_21
+  - first:
+      213: -7067685693683482780
+    second: Boss2_Idle_Sheet_22
+  - first:
+      213: 7955530832732139804
+    second: Boss2_Idle_Sheet_23
+  - first:
+      213: 3270606101303802046
+    second: Boss2_Idle_Sheet_24
+  - first:
+      213: 2689596513254596166
+    second: Boss2_Idle_Sheet_25
+  - first:
+      213: -8708446850532120626
+    second: Boss2_Idle_Sheet_26
+  - first:
+      213: -6538691694732629463
+    second: Boss2_Idle_Sheet_27
+  - first:
+      213: 2588307888024160856
+    second: Boss2_Idle_Sheet_28
+  - first:
+      213: -4452642108514567885
+    second: Boss2_Idle_Sheet_29
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -31,7 +121,7 @@ TextureImporter:
   cubemapConvolution: 0
   seamlessCubemap: 0
   textureFormat: 1
-  maxTextureSize: 4096
+  maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
     filterMode: 1
@@ -43,17 +133,19 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 0
+  spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 0
+  spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -69,7 +161,20 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 4096
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -82,12 +187,672 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: Boss2_Idle_Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 1451
+        width: 345
+        height: 344
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f50208501d66a220800000000000000
+      internalID: 2496802960386950648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_Idle_Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 1452
+        width: 346
+        height: 344
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0964bf380fc797420800000000000000
+      internalID: 2628269229995673232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_Idle_Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 1452
+        width: 347
+        height: 345
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d62aec05b37ddd710800000000000000
+      internalID: 1719767282484159085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_Idle_Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 1059
+        y: 1453
+        width: 348
+        height: 345
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5dd4653e502634f0800000000000000
+      internalID: -849455890717942437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_Idle_Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 1410
+        y: 1454
+        width: 350
+        height: 345
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c39c89160f2cc040800000000000000
+      internalID: 4669158616921314248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_Idle_Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 1761
+        y: 1453
+        width: 351
+        height: 347
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec6d5037b5fbff020800000000000000
+      internalID: 2377829527767602894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_Idle_Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1093
+        width: 351
+        height: 347
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfe5157e041902050800000000000000
+      internalID: 5773774430233779965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_Idle_Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 1093
+        width: 352
+        height: 347
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75298c89d55f19230800000000000000
+      internalID: 3643963355863487063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_Idle_Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 1092
+        width: 352
+        height: 348
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 559f663c69ad07c10800000000000000
+      internalID: 2049378171511830869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_Idle_Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 1055
+        y: 1092
+        width: 353
+        height: 348
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e6d6f8a62f450b40800000000000000
+      internalID: 5405813955190249186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_Idle_Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 1407
+        y: 1091
+        width: 352
+        height: 349
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 301069b48157a4b50800000000000000
+      internalID: 6578198952935817475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_Idle_Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 1759
+        y: 1091
+        width: 352
+        height: 349
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3d9989216ef1ba90800000000000000
+      internalID: -7299773827728696002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_Idle_Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 730
+        width: 350
+        height: 350
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98f708ced2f26f3c0800000000000000
+      internalID: -4326218517754904695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_Idle_Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 730
+        width: 350
+        height: 350
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 599f14038314d7730800000000000000
+      internalID: 3998423753758472597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_Idle_Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 729
+        width: 349
+        height: 350
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec7082ee44915fc30800000000000000
+      internalID: 4392444795413858254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_Idle_Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 728
+        width: 349
+        height: 350
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb6dfd94fd1671dc0800000000000000
+      internalID: -3668355759824972100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_Idle_Sheet_16
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 727
+        width: 349
+        height: 351
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf64b6b9ef89099b0800000000000000
+      internalID: -5075388560749934852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_Idle_Sheet_17
+      rect:
+        serializedVersion: 2
+        x: 1760
+        y: 726
+        width: 349
+        height: 351
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27f87a7a42d99f960800000000000000
+      internalID: 7636307423940546418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_Idle_Sheet_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 364
+        width: 349
+        height: 352
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4379ae4eb46efb510800000000000000
+      internalID: 1567224408985737012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_Idle_Sheet_19
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 363
+        width: 349
+        height: 352
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c713d68c21ae73c60800000000000000
+      internalID: 7797958646208213372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_Idle_Sheet_20
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 362
+        width: 349
+        height: 352
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6850267dd57fd980800000000000000
+      internalID: -8511955176676894614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_Idle_Sheet_21
+      rect:
+        serializedVersion: 2
+        x: 1055
+        y: 361
+        width: 349
+        height: 352
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb91683e8ee9e80b0800000000000000
+      internalID: -5724463353254504005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_Idle_Sheet_22
+      rect:
+        serializedVersion: 2
+        x: 1407
+        y: 361
+        width: 349
+        height: 352
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46fb2ebce498aed90800000000000000
+      internalID: -7067685693683482780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_Idle_Sheet_23
+      rect:
+        serializedVersion: 2
+        x: 1760
+        y: 361
+        width: 347
+        height: 351
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c11baa46429b76e60800000000000000
+      internalID: 7955530832732139804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_Idle_Sheet_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1
+        width: 346
+        height: 351
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb83074bbe6836d20800000000000000
+      internalID: 3270606101303802046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_Idle_Sheet_25
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 3
+        width: 346
+        height: 349
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64e5ba957cd535520800000000000000
+      internalID: 2689596513254596166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_Idle_Sheet_26
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 4
+        width: 345
+        height: 348
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec7e9a09ab1652780800000000000000
+      internalID: -8708446850532120626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_Idle_Sheet_27
+      rect:
+        serializedVersion: 2
+        x: 1058
+        y: 6
+        width: 344
+        height: 346
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92a2aaf0c86e145a0800000000000000
+      internalID: -6538691694732629463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_Idle_Sheet_28
+      rect:
+        serializedVersion: 2
+        x: 1410
+        y: 7
+        width: 344
+        height: 346
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85a850b8f448be320800000000000000
+      internalID: 2588307888024160856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_Idle_Sheet_29
+      rect:
+        serializedVersion: 2
+        x: 1763
+        y: 9
+        width: 344
+        height: 345
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 339fa0ae7990532c0800000000000000
+      internalID: -4452642108514567885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: dca3b7acc615402a82352dc241b58138
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -96,7 +861,37 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Boss2_Idle_Sheet_0: 2496802960386950648
+      Boss2_Idle_Sheet_1: 2628269229995673232
+      Boss2_Idle_Sheet_10: 6578198952935817475
+      Boss2_Idle_Sheet_11: -7299773827728696002
+      Boss2_Idle_Sheet_12: -4326218517754904695
+      Boss2_Idle_Sheet_13: 3998423753758472597
+      Boss2_Idle_Sheet_14: 4392444795413858254
+      Boss2_Idle_Sheet_15: -3668355759824972100
+      Boss2_Idle_Sheet_16: -5075388560749934852
+      Boss2_Idle_Sheet_17: 7636307423940546418
+      Boss2_Idle_Sheet_18: 1567224408985737012
+      Boss2_Idle_Sheet_19: 7797958646208213372
+      Boss2_Idle_Sheet_2: 1719767282484159085
+      Boss2_Idle_Sheet_20: -8511955176676894614
+      Boss2_Idle_Sheet_21: -5724463353254504005
+      Boss2_Idle_Sheet_22: -7067685693683482780
+      Boss2_Idle_Sheet_23: 7955530832732139804
+      Boss2_Idle_Sheet_24: 3270606101303802046
+      Boss2_Idle_Sheet_25: 2689596513254596166
+      Boss2_Idle_Sheet_26: -8708446850532120626
+      Boss2_Idle_Sheet_27: -6538691694732629463
+      Boss2_Idle_Sheet_28: 2588307888024160856
+      Boss2_Idle_Sheet_29: -4452642108514567885
+      Boss2_Idle_Sheet_3: -849455890717942437
+      Boss2_Idle_Sheet_4: 4669158616921314248
+      Boss2_Idle_Sheet_5: 2377829527767602894
+      Boss2_Idle_Sheet_6: 5773774430233779965
+      Boss2_Idle_Sheet_7: 3643963355863487063
+      Boss2_Idle_Sheet_8: 2049378171511830869
+      Boss2_Idle_Sheet_9: 5405813955190249186
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

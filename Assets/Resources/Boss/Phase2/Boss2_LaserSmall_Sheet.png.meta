@@ -1,7 +1,58 @@
 fileFormatVersion: 2
-guid: 682ebfbe91334b7c86a8783421c39a99
+guid: 2d2ebec3c80cd1441b8dd688ea2a2c3c
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: 3786040807236230647
+    second: Boss2_LaserSmall_Sheet_0
+  - first:
+      213: -90344685408896908
+    second: Boss2_LaserSmall_Sheet_1
+  - first:
+      213: 3269046710929714364
+    second: Boss2_LaserSmall_Sheet_2
+  - first:
+      213: -720992253273415645
+    second: Boss2_LaserSmall_Sheet_3
+  - first:
+      213: 6324312226776975772
+    second: Boss2_LaserSmall_Sheet_4
+  - first:
+      213: 5678661573258873047
+    second: Boss2_LaserSmall_Sheet_5
+  - first:
+      213: -1446397952183720655
+    second: Boss2_LaserSmall_Sheet_6
+  - first:
+      213: 2910664406361952547
+    second: Boss2_LaserSmall_Sheet_7
+  - first:
+      213: 1555613355484260384
+    second: Boss2_LaserSmall_Sheet_8
+  - first:
+      213: -5062143385731835761
+    second: Boss2_LaserSmall_Sheet_9
+  - first:
+      213: 4473582594827127736
+    second: Boss2_LaserSmall_Sheet_10
+  - first:
+      213: 7407657302487818747
+    second: Boss2_LaserSmall_Sheet_11
+  - first:
+      213: -6091793541407209004
+    second: Boss2_LaserSmall_Sheet_12
+  - first:
+      213: 2795070350280764198
+    second: Boss2_LaserSmall_Sheet_13
+  - first:
+      213: 2850661190148629655
+    second: Boss2_LaserSmall_Sheet_14
+  - first:
+      213: 5613175240409008347
+    second: Boss2_LaserSmall_Sheet_15
+  - first:
+      213: 4770746699273051609
+    second: Boss2_LaserSmall_Sheet_16
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -31,7 +82,7 @@ TextureImporter:
   cubemapConvolution: 0
   seamlessCubemap: 0
   textureFormat: 1
-  maxTextureSize: 4096
+  maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
     filterMode: 1
@@ -43,17 +94,19 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 0
+  spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 0
+  spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -69,7 +122,20 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 4096
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -82,12 +148,386 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: Boss2_LaserSmall_Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 1157
+        width: 37
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fdd27c0e08ba8430800000000000000
+      internalID: 3786040807236230647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_LaserSmall_Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 1092
+        width: 106
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 478bbdebcf70fbef0800000000000000
+      internalID: -90344685408896908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_LaserSmall_Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 975
+        width: 224
+        height: 220
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbcef17d9acfd5d20800000000000000
+      internalID: 3269046710929714364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_LaserSmall_Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 1258
+        y: 862
+        width: 338
+        height: 332
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32064d99d558ef5f0800000000000000
+      internalID: -720992253273415645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_LaserSmall_Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 426
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9983bd667874c750800000000000000
+      internalID: 6324312226776975772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_LaserSmall_Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 418
+        width: 382
+        height: 374
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d881c13d98aece40800000000000000
+      internalID: 5678661573258873047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_LaserSmall_Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 415
+        width: 379
+        height: 374
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 135ac30d9bc5debe0800000000000000
+      internalID: -1446397952183720655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_LaserSmall_Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 418
+        width: 379
+        height: 372
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 321d3913bd1c46820800000000000000
+      internalID: 2910664406361952547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_LaserSmall_Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 1214
+        y: 418
+        width: 380
+        height: 372
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0282e75da16a69510800000000000000
+      internalID: 1555613355484260384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_LaserSmall_Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 358
+        width: 38
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f885c5b3967afb9b0800000000000000
+      internalID: -5062143385731835761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_LaserSmall_Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 759
+        y: 357
+        width: 38
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bb8a0efaab551e30800000000000000
+      internalID: 4473582594827127736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_LaserSmall_Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 1159
+        y: 358
+        width: 38
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf16d94b1194dc660800000000000000
+      internalID: 7407657302487818747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_LaserSmall_Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 16
+        width: 294
+        height: 291
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d9876fbc0a957ba0800000000000000
+      internalID: -6091793541407209004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_LaserSmall_Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 18
+        width: 148
+        height: 143
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62b26b6bca51ac620800000000000000
+      internalID: 2795070350280764198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_LaserSmall_Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 533
+        y: 152
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7942dcdbf359f8720800000000000000
+      internalID: 2850661190148629655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_LaserSmall_Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 28
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd8c89a242106ed40800000000000000
+      internalID: 5613175240409008347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss2_LaserSmall_Sheet_16
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 22
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dd9983b8d8153240800000000000000
+      internalID: 4770746699273051609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 7bfa6df85007460e854a99b44c2f844e
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -96,7 +536,24 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Boss2_LaserSmall_Sheet_0: 3786040807236230647
+      Boss2_LaserSmall_Sheet_1: -90344685408896908
+      Boss2_LaserSmall_Sheet_10: 4473582594827127736
+      Boss2_LaserSmall_Sheet_11: 7407657302487818747
+      Boss2_LaserSmall_Sheet_12: -6091793541407209004
+      Boss2_LaserSmall_Sheet_13: 2795070350280764198
+      Boss2_LaserSmall_Sheet_14: 2850661190148629655
+      Boss2_LaserSmall_Sheet_15: 5613175240409008347
+      Boss2_LaserSmall_Sheet_16: 4770746699273051609
+      Boss2_LaserSmall_Sheet_2: 3269046710929714364
+      Boss2_LaserSmall_Sheet_3: -720992253273415645
+      Boss2_LaserSmall_Sheet_4: 6324312226776975772
+      Boss2_LaserSmall_Sheet_5: 5678661573258873047
+      Boss2_LaserSmall_Sheet_6: -1446397952183720655
+      Boss2_LaserSmall_Sheet_7: 2910664406361952547
+      Boss2_LaserSmall_Sheet_8: 1555613355484260384
+      Boss2_LaserSmall_Sheet_9: -5062143385731835761
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
