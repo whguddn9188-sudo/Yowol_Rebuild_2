@@ -52,6 +52,7 @@ namespace Yowol
         Health parryAttacker;
         int parryIncoming;
         readonly List<Fx> loopingFx = new List<Fx>();
+        readonly List<BeamFx> activeBeams = new List<BeamFx>();   // 스킬이 끊겨도 광선이 남지 않게
 
         void Awake()
         {
@@ -137,6 +138,8 @@ namespace Yowol
             OverrideVelocityX = null;
             parryActive = false;
             health.Invulnerable = false;
+            foreach (var b in activeBeams) if (b != null) b.Close(0.15f);
+            activeBeams.Clear();
             if (windupTinted) { flash?.SetBaseColor(Color.white); windupTinted = false; }
         }
 
@@ -298,34 +301,61 @@ namespace Yowol
 
         // ---------------------------------------------------------------- Sword
 
-        // E: rapid flurry in front (10 x 10 by default)
+        // E: 환영 월검 — ① 달빛 충전 → ② 빛 선 10줄로 연속 베기 → ③ X자 마무리 → ④ 파편
+        // 레퍼런스(환영검 연속 타격)의 문법만 가져오고, 그림 없이 BeamFx(광선 셰이더)로 베기 선을 긋는다.
+        static readonly Color SlashColor = new Color(0.85f, 0.95f, 1.6f, 1f);
+
         IEnumerator SwordFlurry()
         {
             var w = Weapon;
             OwnsAnimation = BlocksMovement = BlocksJump = BlocksTurning = true;
             SuspendGravity = !pc.IsGrounded;
             MoveMultiplier = 0f;
-            anim.SetFrame(w.attackClip, 0);
-            yield return Wait(0.18f);
             Vector2 center = Front(1.8f, 1.1f);
-            var fx = SkillFx("SwordFlurry", center, !pc.FacingRight, 1.0f, 0f, null, Fx.DefaultOrder, null, 0.8f);
-            if (fx != null) loopingFx.Add(fx);
+
+            // ① 충전: 칼끝에 달빛이 모인다
+            anim.SetFrame(w.attackClip, 0);
+            MoonParticles.Gather(Front(0.6f, 1.1f), BeamChargeColor, 1.4f * FxS, 16, 0.18f);
+            SkillFlash(Front(0.6f, 1.1f), BeamChargeColor, 2.5f, 1.2f, 0.18f);
+            yield return Wait(0.18f);
+
+            // ② 연속 베기: 타격마다 빛 선 한 줄이 적을 가른다 (방향을 번갈아)
             int hits = Mathf.Max(1, w.skill1Hits);
             float step = 0.63f / hits;
+            float lineLength = 3.8f * FxS;
             for (int i = 0; i < hits; i++)
             {
                 anim.SetFrame(w.attackClip, i % 3);
+
+                float angle = (i % 2 == 0 ? 1f : -1f) * Random.Range(15f, 60f);
+                if (!pc.FacingRight) angle = 180f - angle;   // 왼쪽을 볼 때는 좌우 반전
+                Vector3 dir = Quaternion.Euler(0f, 0f, angle) * Vector3.right;
+                Vector3 mid = (Vector3)center + new Vector3(Random.Range(-0.6f, 0.6f), Random.Range(-0.5f, 0.5f)) * FxS;
+                var line = BeamFx.Spawn(mid - dir * (lineLength * 0.5f), angle, lineLength, 0.22f * FxS, SlashColor, 69);
+                if (line != null) line.Blink(0.16f);
+
                 var info = new DamageInfo { amount = w.skill1Damage, origin = transform.position, knockback = 0.6f, source = gameObject };
                 Combat.HitBox(center, new Vector2(3.2f, 2.6f) * HbS, Layers.EnemyMask, info, null, (h, p) =>
                 {
-                    SkillFx("SwordSpark", p, Random.value > 0.5f, 0.5f, Random.Range(0f, 360f));
+                    SkillFx("SwordSpark", p, Random.value > 0.5f, 0.5f, Random.Range(0f, 360f), new Color(0.8f, 0.9f, 1f));
                     AudioHub.Sfx(GameAssets.I.sfxHit, 0.45f, 0.2f);
                 });
                 if (i % 2 == 0) AudioHub.Sfx(GameAssets.I.sfxSwing, 0.4f, 0.2f);
                 CameraRig.Shake(0.07f, 0.08f);
                 yield return Wait(step);
             }
+
+            // ③ 마무리: X자 섬광 + 초승달 충격파 + 짧은 줌 펀치
             anim.Play(w.attackClip, true);
+            BeamFx.Cross(center, 4.2f * FxS, 0.35f * FxS, SlashColor, 0.28f);
+            ShockwaveFx.Spawn(center, pc.FacingRight ? 0f : 180f, 4f * FxS, SlashColor, 0.3f);
+            ScreenFlash.Flash(new Color(0.85f, 0.92f, 1f), 0.25f, 0.12f);
+            CameraRig.Punch(0.05f, 0.22f);
+            CameraRig.Shake(0.2f, 0.15f);
+            AudioHub.Sfx(GameAssets.I.sfxHeavySwing, 0.8f);
+
+            // ④ 잔향: 달빛 파편이 흩어진다
+            MoonParticles.Scatter(center, BeamChargeColor, 0.6f * FxS, 3.5f, 24, 0.5f);
             yield return Wait(0.18f);
         }
 
@@ -394,36 +424,83 @@ namespace Yowol
             }
         }
 
-        // Q: summon the moon bow and fire a piercing beam barrage
+        // Q: 만월 방출 — ① 조준 → ② 충전 → ③ 방출 → ④ 잔향
+        // 레퍼런스의 리듬: 충전을 길게 끌고, 방출은 한 번에 터뜨리고, 잔향은 천천히 뺀다.
+        // 시전 중에는 움직일 수 없고 무적 (기획서 활 스킬 2).
+        static readonly Color BeamAimColor    = new Color(0.7f, 0.85f, 1f, 0.6f);
+        static readonly Color BeamChargeColor = new Color(0.75f, 0.9f, 1f, 1f);
+        static readonly Color BeamRingColor   = new Color(1.1f, 1.3f, 2f, 1f);     // 충전 고리: 더 밝게
+        static readonly Color BeamColor       = new Color(0.85f, 0.95f, 1.8f, 1f);   // HDR (1 넘는 값 = Bloom에서 빛남)
+
         IEnumerator BowMoonBeam()
         {
             var w = Weapon;
             OwnsAnimation = BlocksMovement = BlocksJump = BlocksTurning = true;
             SuspendGravity = !pc.IsGrounded;
             MoveMultiplier = 0f;
+            health.Invulnerable = true;   // End()에서 자동으로 풀림
+
+            float dir = pc.FacingSign;
+            float angle = dir > 0f ? 0f : 180f;
+            Vector2 muzzle = Front(1.0f, 1.15f);   // 활 바로 앞
+            float beamLength = 10f * HbS;   // 판정 상자 길이와 맞춤
+
             anim.SetFrame(w.attackClip, 1);
-            var bow = SkillFx("BowAppear", Front(1.1f, 1.3f), !pc.FacingRight, 0.6f);
-            if (bow != null) loopingFx.Add(bow);
-            yield return Wait(0.45f);
-            const float castTime = 2.2f;
+            var bow = SkillFx("BowAppear", Front(1.1f, 1.3f), !pc.FacingRight, 0.6f, 0f, new Color(0.75f, 0.9f, 1f));
+            if (bow != null)
+            {
+                bow.SetMaterial(Fx.RecolorMaterial);   // 초록 그림 → 흑백 → 달빛색 (리컬러 Shader Graph)
+                loopingFx.Add(bow);
+            }
+
+            // ① 조준: 가는 조준선이 앞으로 뻗는다
+            var aim = BeamFx.Spawn(muzzle, angle, beamLength, 0.15f, BeamAimColor);
+            if (aim != null) { activeBeams.Add(aim); aim.Open(0.12f); }
+            yield return Wait(0.25f);
+
+            // ② 충전: 입자가 활 앞으로 빨려들고, 큰 고리가 세 번 줄어든다
+            MoonParticles.Gather(muzzle, BeamChargeColor, 3f * FxS, 32, 0.5f, 3);
+            for (int i = 0; i < 3; i++)
+            {
+                ShockwaveFx.Spawn(muzzle, 0f, (3.6f - i * 0.6f) * FxS, BeamRingColor, 0.22f, reverse: true, sharpness: 0f);
+                SkillFlash(muzzle, BeamChargeColor, 3f + i, 1.2f + 0.8f * i, 0.2f);
+                CameraRig.Shake(0.03f + 0.03f * i, 0.15f);   // 모일수록 떨림이 커짐
+                AudioHub.Sfx(GameAssets.I.sfxBow, 0.25f + 0.1f * i, 0.1f);
+                yield return Wait(0.2f);
+            }
+            if (aim != null) aim.Close(0.06f);
+
+            // ③ 방출: 섬광 + 줌 펀치 + X자 섬광 + 충격파, 광선이 열린다
+            anim.SetFrame(w.attackClip, 2);
+            ScreenFlash.Flash(new Color(0.85f, 0.92f, 1f), 0.4f, 0.18f);
+            CameraRig.Punch(0.08f, 0.3f);
+            CameraRig.Shake(0.35f, 0.25f);
+            ShockwaveFx.Spawn(muzzle, angle, 6f * FxS, BeamColor, 0.35f);
+            BeamFx.Cross(muzzle, 4.5f * FxS, 0.45f * FxS, BeamColor, 0.3f);
+            var beam = BeamFx.Spawn(muzzle, angle, beamLength, 1.6f * FxS, BeamColor);
+            if (beam != null) { activeBeams.Add(beam); beam.Open(0.08f); }
+            AudioHub.Sfx(GameAssets.I.sfxHeavySwing, 1f);
+
+            const float holdTime = 1.6f;
             int hits = Mathf.Max(1, w.skill2Hits);
-            float step = castTime / hits;
+            float step = holdTime / hits;
             for (int i = 0; i < hits; i++)
             {
-                anim.SetFrame(w.attackClip, 2);
-                var visual = SkillProjectile("BowBeam", Front(1.6f, 1.15f + Random.Range(-0.25f, 0.25f)),
-                                              new Vector2(pc.FacingSign * 30f, 0f), 0, 0, 0.9f);
-                if (visual != null) { visual.lifetime = 0.3f; visual.stopOnGround = false; }
+                if (beam != null) beam.Width = 0.85f + 0.15f * Random.value;   // 광선이 살짝 출렁임
                 var info = new DamageInfo { amount = w.skill2Damage, origin = transform.position, knockback = 0.8f, source = gameObject };
                 Combat.HitBox(Front(4.8f * HbS, 1.1f), new Vector2(8.5f, 2.8f) * HbS, Layers.EnemyMask, info, null,
-                    (h, p) => SkillFx("SwordHit", p, false, 0.5f, Random.Range(0f, 360f), new Color(0.7f, 1f, 0.9f)));
-                AudioHub.Sfx(GameAssets.I.sfxBow, 0.5f, 0.15f);
-                CameraRig.Shake(0.08f, 0.08f);
-                SkillFlash(Front(1.5f, 1.2f), new Color(0.6f, 1f, 0.9f), 4f, 1.2f, 0.12f);
+                    (h, p) => SkillFx("SwordHit", p, false, 0.5f, Random.Range(0f, 360f), new Color(0.75f, 0.9f, 1f)));
+                AudioHub.Sfx(GameAssets.I.sfxBow, 0.4f, 0.15f);
+                CameraRig.Shake(0.06f, 0.08f);
+                SkillFlash(muzzle, BeamColor, 4f, 1.4f, 0.1f);
                 yield return Wait(step);
             }
+
+            // ④ 잔향: 광선이 닫히고 달빛 파편이 흩어진다
+            if (beam != null) beam.Close(0.25f);
+            MoonParticles.Scatter((Vector3)muzzle + Vector3.right * dir * beamLength * 0.4f, BeamChargeColor, 1.2f, 3f, 30, 0.6f);
             anim.SetFrame(w.attackClip, 3);
-            yield return Wait(0.2f);
+            yield return Wait(0.3f);
         }
 
         // ---------------------------------------------------------------- Great sword

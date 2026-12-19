@@ -1,6 +1,5 @@
 ﻿using System.Collections;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace Yowol
 {
@@ -26,8 +25,7 @@ namespace Yowol
         static readonly Color MoonColor = new Color(0.75f, 0.88f, 1f);
 
         static ParryFeedback instance;
-        Image flashImage;
-        Coroutine timeRoutine, flashRoutine;
+        Coroutine timeRoutine;
 
         static ParryFeedback I
         {
@@ -38,7 +36,6 @@ namespace Yowol
                     var go = new GameObject("[ParryFeedback]");
                     DontDestroyOnLoad(go);
                     instance = go.AddComponent<ParryFeedback>();
-                    instance.BuildFlash();
                 }
                 return instance;
             }
@@ -53,8 +50,7 @@ namespace Yowol
             if (me.timeRoutine != null) me.StopCoroutine(me.timeRoutine);
             me.timeRoutine = me.StartCoroutine(me.TimeRoutine());
 
-            if (me.flashRoutine != null) me.StopCoroutine(me.flashRoutine);
-            me.flashRoutine = me.StartCoroutine(me.FlashRoutine());
+            ScreenFlash.Flash(Color.white, FlashAlpha, FlashTime);
 
             CameraRig.Punch(ZoomAmount, ZoomTime);
             CameraRig.Shake(0.18f, 0.18f);
@@ -91,35 +87,6 @@ namespace Yowol
                 if (Time.timeScale > 0f) t += Time.unscaledDeltaTime;
                 yield return null;
             }
-        }
-
-        // 화면 전체가 하얗게 번쩍했다가 빠르게 사라진다.
-        IEnumerator FlashRoutine()
-        {
-            for (float t = 0f; t < FlashTime; t += Time.unscaledDeltaTime)
-            {
-                float k = 1f - t / FlashTime;
-                flashImage.color = new Color(1f, 1f, 1f, FlashAlpha * k * k);
-                yield return null;
-            }
-            flashImage.color = Color.clear;
-            flashRoutine = null;
-        }
-
-        void BuildFlash()
-        {
-            var canvas = gameObject.AddComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 4000;   // ScreenFader(5000)보다 아래, 게임 UI보다 위
-
-            var go = new GameObject("Flash", typeof(RectTransform), typeof(Image));
-            go.transform.SetParent(transform, false);
-            var rt = (RectTransform)go.transform;
-            rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one;
-            rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
-            flashImage = go.GetComponent<Image>();
-            flashImage.color = Color.clear;
-            flashImage.raycastTarget = false;   // 클릭을 막지 않게
         }
     }
 }

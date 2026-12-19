@@ -137,6 +137,19 @@ namespace Yowol
             fadeOut = fade;
         }
 
+        // ------ 리컬러 (Shader Graph: Assets/Resources/Fx/FxRecolor.mat) ------
+        static Material recolorMaterial;
+
+        /// <summary>그림을 흑백으로 바꾼 뒤 color로 물들이는 머티리얼. 없으면 null.</summary>
+        public static Material RecolorMaterial =>
+            recolorMaterial != null ? recolorMaterial : (recolorMaterial = Resources.Load<Material>("Fx/FxRecolor"));
+
+        /// <summary>이 이펙트만 다른 머티리얼로 그린다. 다음에 재사용될 때는 Play가 기본 머티리얼로 되돌린다.</summary>
+        public void SetMaterial(Material material)
+        {
+            if (material != null) sr.sharedMaterial = material;
+        }
+
         void Update()
         {
             if (anim == null) return;
