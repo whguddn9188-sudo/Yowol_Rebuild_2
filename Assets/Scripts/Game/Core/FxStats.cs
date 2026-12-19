@@ -1,9 +1,9 @@
-#if UNITY_EDITOR
+ï»¿#if UNITY_EDITOR
 using UnityEngine;
 
 namespace Yowol
 {
-    /// ÃøÁ¤¿ë : È­¸é ¿ŞÂÊ À§¿¡ Áö±İ±îÁö ¸¸µç ÀÌÆåÆ® ¼ö¸¦ º¸¿© ÁØ´Ù.
+    /// ì¸¡ì •ìš© : í™”ë©´ ì™¼ìª½ ìœ„ì— ì§€ê¸ˆê¹Œì§€ ë§Œë“  ì´í™íŠ¸ ìˆ˜ë¥¼ ë³´ì—¬ ì¤€ë‹¤.
     public class FxStats : MonoBehaviour
     {
         float startTime;
@@ -24,7 +24,7 @@ namespace Yowol
             Fx.CreatedCount = 0;
             Fx.ReusedCount = 0;
             startTime = Time.realtimeSinceStartup;
-            startGc = System.GC.CollectionCount(0); // Áö±İ±îÁöÀÇ Ã»¼Ò È½¼ö
+            startGc = System.GC.CollectionCount(0); // ì§€ê¸ˆê¹Œì§€ì˜ ì²­ì†Œ íšŸìˆ˜
             DamageNumber.CreatedCount = 0;
             DamageNumber.ReusedCount = 0;
         }
@@ -35,13 +35,13 @@ namespace Yowol
             int gc = System.GC.CollectionCount(0) - startGc;
 
             GUI.Box(new Rect(10, 10, 230, 115), "");
-            GUI.Label(new Rect(20, 15, 220, 25), $"°æ°ú ½Ã°£: {elapsed:F0}ÃÊ");
-            GUI.Label(new Rect(20, 35, 220, 25), $"FX »ı¼º ¼ö: {Fx.CreatedCount}");
-            GUI.Label(new Rect(20, 55, 220, 25), $"FX Àç»ç¿ë ¼ö: {Fx.ReusedCount}");
-            GUI.Label(new Rect(20, 75, 220, 25), $"GC Ã»¼Ò È½¼ö: {gc}");
-            GUI.Label(new Rect(20, 95, 220, 25), $"¼ıÀÚ »ı¼º ¼ö: {DamageNumber.CreatedCount}"); 
-            GUI.Label(new Rect(20, 115, 220, 25), $"¼ıÀÚ Àç»ç¿ë ¼ö: {DamageNumber.ReusedCount}");
-            if (GUI.Button(new Rect(20, 138, 80, 22), "¸®¼Â")) ResetStats();
+            GUI.Label(new Rect(20, 15, 220, 25), $"ê²½ê³¼ ì‹œê°„: {elapsed:F0}ì´ˆ");
+            GUI.Label(new Rect(20, 35, 220, 25), $"FX ìƒì„± ìˆ˜: {Fx.CreatedCount}");
+            GUI.Label(new Rect(20, 55, 220, 25), $"FX ì¬ì‚¬ìš© ìˆ˜: {Fx.ReusedCount}");
+            GUI.Label(new Rect(20, 75, 220, 25), $"GC ì²­ì†Œ íšŸìˆ˜: {gc}");
+            GUI.Label(new Rect(20, 95, 220, 25), $"ìˆ«ì ìƒì„± ìˆ˜: {DamageNumber.CreatedCount}"); 
+            GUI.Label(new Rect(20, 115, 220, 25), $"ìˆ«ì ì¬ì‚¬ìš© ìˆ˜: {DamageNumber.ReusedCount}");
+            if (GUI.Button(new Rect(20, 138, 80, 22), "ë¦¬ì…‹")) ResetStats();
         }
     }
 }

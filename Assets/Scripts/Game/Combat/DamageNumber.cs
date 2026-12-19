@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -8,27 +8,27 @@ namespace Yowol
     /// <summary>Floating damage numbers.</summary>
     public class DamageNumber : MonoBehaviour
     {
-        // ---- ÃøÁ¤¿ë ----
-        public static int CreatedCount;     // »õ·Î ¸¸µç ¼ö
-        public static int ReusedCount;      // Ã¢°í¿¡¼­ ²¨³» Àç»ç¿ëÇÑ ¼ö
+        // ---- ì¸¡ì •ìš© ----
+        public static int CreatedCount;     // ìƒˆë¡œ ë§Œë“  ìˆ˜
+        public static int ReusedCount;      // ì°½ê³ ì—ì„œ êº¼ë‚´ ì¬ì‚¬ìš©í•œ ìˆ˜
 
-        // ---- Ç®(Ã¢°í) ----
+        // ---- í’€(ì°½ê³ ) ----
         static readonly Stack<DamageNumber> pool = new Stack<DamageNumber>();
-        const int MaxPoolSize = 100;        // Ã¢°í¿¡ º¸°üÇÒ ÃÖ´ë °³¼ö
+        const int MaxPoolSize = 100;        // ì°½ê³ ì— ë³´ê´€í•  ìµœëŒ€ ê°œìˆ˜
 
         TextMeshPro text;
         Vector3 velocity;
         float t;
         const float Life = 0.75f;
 
-        // ÀÌ ÇÁ·ÎÁ§Æ®´Â ÇÃ·¹ÀÌÇÒ ¶§ ¸¶´Ù static °ªÀÌ ÃÊ±âÈ­µÇÁö ¾ÊÀ¸¹Ç·Î Á÷Á¢ ºñ¿î´Ù
+        // ì´ í”„ë¡œì íŠ¸ëŠ” í”Œë ˆì´í•  ë•Œ ë§ˆë‹¤ static ê°’ì´ ì´ˆê¸°í™”ë˜ì§€ ì•Šìœ¼ë¯€ë¡œ ì§ì ‘ ë¹„ìš´ë‹¤
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetPool() => pool.Clear();
 
         public static void Spawn(Vector2 pos, int amount, bool heavy)
         {
             var assets = GameAssets.I;
-            // 1) Ã¢°í¿¡¼­ ²¨³» º¸°í, ¾øÀ¸¸é »õ·Î ¸¸µç´Ù
+            // 1) ì°½ê³ ì—ì„œ êº¼ë‚´ ë³´ê³ , ì—†ìœ¼ë©´ ìƒˆë¡œ ë§Œë“ ë‹¤
             DamageNumber dn = TakeFromPool();
             if (dn == null)
             {
@@ -40,24 +40,24 @@ namespace Yowol
                 ReusedCount++;
             }
 #if UNITY_EDITOR
-            dn.gameObject.name = "DamageNumber_" + amount;  // ÀÌ¸§Àº Hierarchy¿¡¼­ º¸±â ÆíÇÏ¶ó°í ¿¡µğÅÍ¿¡¼­¸¸ ¹Ù²Û´Ù.
+            dn.gameObject.name = "DamageNumber_" + amount;  // ì´ë¦„ì€ Hierarchyì—ì„œ ë³´ê¸° í¸í•˜ë¼ê³  ì—ë””í„°ì—ì„œë§Œ ë°”ê¾¼ë‹¤.
 #endif
 
-            // 2) ÀÌÀü¿¡ ¾²´ø °ªÀÌ ³²¾Æ ÀÖÀ» ¼ö ÀÖÀ¸´Ï ÀüºÎ »õ·Î ¼³Á¤ÇÑ´Ù.
+            // 2) ì´ì „ì— ì“°ë˜ ê°’ì´ ë‚¨ì•„ ìˆì„ ìˆ˜ ìˆìœ¼ë‹ˆ ì „ë¶€ ìƒˆë¡œ ì„¤ì •í•œë‹¤.
             dn.transform.position = pos + new Vector2(Random.Range(-0.3f, 0.3f), Random.Range(0f, 0.3f));
-            dn.text.SetText("{0}", (float)amount);                  // »õ ¹®ÀÚ¿­ ¾øÀ½
+            dn.text.SetText("{0}", (float)amount);                  // ìƒˆ ë¬¸ìì—´ ì—†ìŒ
             dn.text.fontSize = heavy ? 7f : 5f;
-            dn.text.color = heavy ? new Color(1f, 0.85f, 0.35f) : Color.white;   // Åõ¸íµµµµ 1·Î º¹±¸µÊ
+            dn.text.color = heavy ? new Color(1f, 0.85f, 0.35f) : Color.white;   // íˆ¬ëª…ë„ë„ 1ë¡œ ë³µêµ¬ë¨
             dn.velocity = new Vector3(Random.Range(-0.6f, 0.6f), 3.2f, 0);
             dn.t = 0f;
             dn.gameObject.SetActive(true);
         }
-        ///summary>Ã³À½ ÇÑ ¹ø¸¸: ¿ÀºêÁ§Æ®¿Í ºÎÇ°À» ¸¸µé°í, ¸ğµç ¼ıÀÚ¿¡ ¶È°°Àº ¼³Á¤À» ÇÑ´Ù.</summary>
+        ///summary>ì²˜ìŒ í•œ ë²ˆë§Œ: ì˜¤ë¸Œì íŠ¸ì™€ ë¶€í’ˆì„ ë§Œë“¤ê³ , ëª¨ë“  ìˆ«ìì— ë˜‘ê°™ì€ ì„¤ì •ì„ í•œë‹¤.</summary>
         static DamageNumber CreateNew()
         {
             var assets = GameAssets.I;
             var go = new GameObject("DamageNumber");
-            go.SetActive(false);   // TMP°¡ ±âº» ÆùÆ®¸¦ Ã£±â Àü¿¡ ÆùÆ®¸¦ ¸ÕÀú ³ÖÀ¸·Á°í ²¨ µĞ´Ù.
+            go.SetActive(false);   // TMPê°€ ê¸°ë³¸ í°íŠ¸ë¥¼ ì°¾ê¸° ì „ì— í°íŠ¸ë¥¼ ë¨¼ì € ë„£ìœ¼ë ¤ê³  êº¼ ë‘”ë‹¤.
             var tmp = go.AddComponent<TextMeshPro>();
             if (assets != null && assets.titleFont != null) tmp.font = assets.titleFont;
             tmp.alignment = TextAlignmentOptions.Center;
@@ -66,21 +66,21 @@ namespace Yowol
             tmp.sortingOrder = 200;
             var dn = go.AddComponent<DamageNumber>();
             dn.text = tmp;
-            return dn;      // ¾ÆÁ÷ ²¨Áø »óÅÂ. Spawn()ÀÌ °ªÀ» ´Ù ³Ö°í ÄÒ´Ù.
+            return dn;      // ì•„ì§ êº¼ì§„ ìƒíƒœ. Spawn()ì´ ê°’ì„ ë‹¤ ë„£ê³  ì¼ ë‹¤.
         }
 
-        ///<summary>Ã¢°í¿¡¼­ ¾µ ¼ö ÀÖ´Â ¼ıÀÚ¸¦ ÇÏ³ª ²¨³½´Ù. ¾øÀ¸¸é null.</summary>
+        ///<summary>ì°½ê³ ì—ì„œ ì“¸ ìˆ˜ ìˆëŠ” ìˆ«ìë¥¼ í•˜ë‚˜ êº¼ë‚¸ë‹¤. ì—†ìœ¼ë©´ null.</summary>
         static DamageNumber TakeFromPool()
         {
             while (pool.Count > 0)
             {
                 var d = pool.Pop();
-                if (d != null) return d;    // ¾À ÀüÈ¯À¸·Î ºÎ¼­Áø °ÍÀº °Ç³Ê¶Ú´Ù.
+                if (d != null) return d;    // ì”¬ ì „í™˜ìœ¼ë¡œ ë¶€ì„œì§„ ê²ƒì€ ê±´ë„ˆë›´ë‹¤.
             }
             return null;
         }
 
-        /// <summary>´Ù ¾´ ¼ıÀÚ¸¦ Ã¢°í¿¡ ³Ö´Â´Ù.</summary>
+        /// <summary>ë‹¤ ì“´ ìˆ«ìë¥¼ ì°½ê³ ì— ë„£ëŠ”ë‹¤.</summary>
         void Release()
         {
             if (pool.Count >= MaxPoolSize) { Destroy(gameObject); return; }

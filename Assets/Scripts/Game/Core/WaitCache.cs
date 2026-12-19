@@ -1,9 +1,9 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using System.Collections.Generic;
 
 namespace Yowol
 {
-    /// <summary>°°Àº ½Ã°£ÀÇ WaitForSeconds¸¦ Ä³½ÌÇÏ¿© Àç»ç¿ëÇÏ´Â Å¬·¡½º(ÄÚ·çÆ¾ GC Á¦°Å)</summary>
+    /// <summary>ê°™ì€ ì‹œê°„ì˜ WaitForSecondsë¥¼ ìºì‹±í•˜ì—¬ ì¬ì‚¬ìš©í•˜ëŠ” í´ë˜ìŠ¤(ì½”ë£¨í‹´ GC ì œê±°)</summary>
     public static class WaitCache
     {
         static readonly Dictionary<float, WaitForSeconds> cache = new Dictionary<float, WaitForSeconds>();
@@ -13,8 +13,8 @@ namespace Yowol
         {
             if (!cache.TryGetValue(seconds, out var wait))
             {
-                wait = WaitCache.Get(seconds);     // Ã³À½ º¸´Â ½Ã°£ÀÌ¸é ÇÏ³ª ¸¸µé¾î¼­
-                cache[seconds] = wait;                   // »çÀü¿¡ ÀúÀåÇØ µĞ´Ù.
+                wait = WaitCache.Get(seconds);     // ì²˜ìŒ ë³´ëŠ” ì‹œê°„ì´ë©´ í•˜ë‚˜ ë§Œë“¤ì–´ì„œ
+                cache[seconds] = wait;                   // ì‚¬ì „ì— ì €ì¥í•´ ë‘”ë‹¤.
             }
             return wait;
         }

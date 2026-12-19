@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
@@ -9,14 +9,14 @@ namespace Yowol
     {
         public const int DefaultOrder = 60;
 
-        // -------ÃøÁ¤¿ë -------
-        public static int CreatedCount;     // »õ·Î ¸¸µç ¼ö
-        public static int ReusedCount;      // Ã¢°í¿¡¼­ ²¨³» Àç»ç¿ëÇÑ ¼ö
+        // -------ì¸¡ì •ìš© -------
+        public static int CreatedCount;     // ìƒˆë¡œ ë§Œë“  ìˆ˜
+        public static int ReusedCount;      // ì°½ê³ ì—ì„œ êº¼ë‚´ ì¬ì‚¬ìš©í•œ ìˆ˜
 
-        // ------ Æú(Ã¢°í) ------
+        // ------ í´(ì°½ê³ ) ------
         static readonly Stack<Fx> pool = new Stack<Fx>();
         static readonly List<Component> componentBuffer = new List<Component>();
-        const int MaxPoolSize = 200;        // Ã¢°í¿¡ º¸°üÇÒ ÃÖ´ë °³¼ö
+        const int MaxPoolSize = 200;        // ì°½ê³ ì— ë³´ê´€í•  ìµœëŒ€ ê°œìˆ˜
 
         SpriteAnimator anim;
         float killAt = -1f;
@@ -24,7 +24,7 @@ namespace Yowol
         SpriteRenderer sr;
         Color baseColor;
 
-        // ÀÌ ÇÁ·ÎÁ§Æ®´Â ÇÃ·¹ÀÌÇÒ ¶§ ¸¶´Ù static °ªÀÌ ÃÊ±âÈ­µÇÁö ¾ÊÀ¸¹Ç·Î Á÷Á¢ ºñ¿î´Ù
+        // ì´ í”„ë¡œì íŠ¸ëŠ” í”Œë ˆì´í•  ë•Œ ë§ˆë‹¤ static ê°’ì´ ì´ˆê¸°í™”ë˜ì§€ ì•Šìœ¼ë¯€ë¡œ ì§ì ‘ ë¹„ìš´ë‹¤
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetPool() => pool.Clear();
 
@@ -46,7 +46,7 @@ namespace Yowol
                 }
             }
 
-            // 1) Ã¢°í¿¡¼­ ²¨³» º¸°í, ¾øÀ¸¸é »õ·Î ¸¸µç´Ù
+            // 1) ì°½ê³ ì—ì„œ êº¼ë‚´ ë³´ê³ , ì—†ìœ¼ë©´ ìƒˆë¡œ ë§Œë“ ë‹¤
             Fx fx = TakeFromPool();
             if (fx == null)
             {
@@ -61,10 +61,10 @@ namespace Yowol
                 ReusedCount++;
             }
 #if UNITY_EDITOR
-            fx.gameObject.name = "FX_" + clip;  // ÀÌ¸§Àº Hierarchy¿¡¼­ º¸±â ÆíÇÏ¶ó°í ¿¡µğÅÍ¿¡¼­¸¸ ¹Ù²Û´Ù.
+            fx.gameObject.name = "FX_" + clip;  // ì´ë¦„ì€ Hierarchyì—ì„œ ë³´ê¸° í¸í•˜ë¼ê³  ì—ë””í„°ì—ì„œë§Œ ë°”ê¾¼ë‹¤.
 #endif
 
-            // 2) ÀÌÀü¿¡ ¾²´ø °ªÀÌ ³²¾Æ ÀÖÀ» ¼ö ÀÖÀ¸´Ï ÀüºÎ »õ·Î ¼³Á¤ÇÑ´Ù.
+            // 2) ì´ì „ì— ì“°ë˜ ê°’ì´ ë‚¨ì•„ ìˆì„ ìˆ˜ ìˆìœ¼ë‹ˆ ì „ë¶€ ìƒˆë¡œ ì„¤ì •í•œë‹¤.
             var t = fx.transform;
             t.SetParent(parent, true);
             t.position = position;
@@ -88,21 +88,21 @@ namespace Yowol
             return fx;
         }
 
-        /// <summary>Ã¢°í¿¡¼­ ¾µ ¼ö ÀÖ´Â ÀÌÆåÆ®¸¦ ÇÏ³ª ²¨³½´Ù. ¾øÀ¸¸é null.</summary>
+        /// <summary>ì°½ê³ ì—ì„œ ì“¸ ìˆ˜ ìˆëŠ” ì´í™íŠ¸ë¥¼ í•˜ë‚˜ êº¼ë‚¸ë‹¤. ì—†ìœ¼ë©´ null.</summary>
         static Fx TakeFromPool()
         {
             while (pool.Count > 0)
             {
                 var f = pool.Pop();
-                if (f != null) return f;    // ¾À ÀüÈ¯ µîÀ¸·Î ÀÌ¹Ì ºÎ¼­Áø °ÍÀº °Ç³Ê¶Ú´Ù.
+                if (f != null) return f;    // ì”¬ ì „í™˜ ë“±ìœ¼ë¡œ ì´ë¯¸ ë¶€ì„œì§„ ê²ƒì€ ê±´ë„ˆë›´ë‹¤.
             }
             return null;
         }
 
-        /// <summary>´Ù ¾´ ÀÌÆåÆ®¸¦ Ã¢°í¿¡ ³Ö´Â´Ù. ÀÌ¹°ÁúÀÌ ºÙ¾î ÀÖÀ¸¸é ±×³É ºÎ¼ø´Ù.</summary>
+        /// <summary>ë‹¤ ì“´ ì´í™íŠ¸ë¥¼ ì°½ê³ ì— ë„£ëŠ”ë‹¤. ì´ë¬¼ì§ˆì´ ë¶™ì–´ ìˆìœ¼ë©´ ê·¸ëƒ¥ ë¶€ìˆœë‹¤.</summary>
         void Release()
         {
-            // ±âº» ºÎÇ° : Transform, Fx, SpriteRenderer, SpriteAnimator = 4°³
+            // ê¸°ë³¸ ë¶€í’ˆ : Transform, Fx, SpriteRenderer, SpriteAnimator = 4ê°œ
             GetComponents(componentBuffer);
             bool clean = componentBuffer.Count == 4 && transform.childCount == 0;
 
@@ -142,11 +142,11 @@ namespace Yowol
             if (anim == null) return;
             if (killAt < 0f)
             {
-                if (anim.IsFinished) Release();     // ¿ø·¡´Â Destroy(gameObject)
+                if (anim.IsFinished) Release();     // ì›ë˜ëŠ” Destroy(gameObject)
                 return;
             }
             float left = killAt - Time.time;
-            if (left <= 0f) { Release(); return; }  // ¿ø·¡´Â Destroy(gameObject)
+            if (left <= 0f) { Release(); return; }  // ì›ë˜ëŠ” Destroy(gameObject)
             if (left < fadeOut && fadeOut > 0f)
             {
                 var c = baseColor; c.a *= left / fadeOut; sr.color = c;

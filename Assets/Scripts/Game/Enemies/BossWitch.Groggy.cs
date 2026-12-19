@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using System.Collections;
 
 namespace Yowol
@@ -16,7 +16,7 @@ namespace Yowol
             Groggy = true;
             busy = true;
             if (fromChain) groggyCount++;
-            GameUI.Instance?.ShowWarning(fromChain ? "»ç½½ÀÌ ²÷¾îÁ³½À´Ï´Ù - È¥µ·ÀÌ ¹«³ÊÁı´Ï´Ù!" : "Á¦´Ü ÆÄ±«! È¥µ·ÀÌ ÈûÀ» ÀÒ¾ú½À´Ï´Ù!", 1.8f);
+            GameUI.Instance?.ShowWarning(fromChain ? "ì‚¬ìŠ¬ì´ ëŠì–´ì¡ŒìŠµë‹ˆë‹¤ - í˜¼ëˆì´ ë¬´ë„ˆì§‘ë‹ˆë‹¤!" : "ì œë‹¨ íŒŒê´´! í˜¼ëˆì´ í˜ì„ ìƒì—ˆìŠµë‹ˆë‹¤!", 1.8f);
             AudioHub.Sfx(GameAssets.I.sfxBossHurt, 1f);
             Fx.Flash(transform.position, Color.white, 10f, 2.5f, 0.5f);
             CameraRig.Shake(0.45f, 0.4f);

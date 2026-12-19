@@ -455,13 +455,14 @@ namespace Yowol
             if (counterHeal > 0 && !health.IsDead)
             {
                 health.Heal(counterHeal);
+                HealAbsorbFx.Play(transform, Vector3.up * 1.1f);   // 초록 입자가 몸으로 빨려 들어옴
                 Fx.Flash(transform.position + Vector3.up, new Color(0.45f, 1f, 0.6f), 4f, 1.6f, 0.4f);
                 SkillFx("CrossWave", transform.position + Vector3.up * 1.1f, false, 0.6f, 0f, new Color(0.55f, 1f, 0.65f, 0.85f));
             }
 
             // Counter attack
             health.GrantInvulnerability(0.6f);
-            HitStop.Do(0.12f);
+            // (순간 정지는 ParryFeedback이 이미 했으므로 HitStop은 쓰지 않음)
             SkillFlash(transform.position + Vector3.up, Color.white, 6f, 2.5f, 0.3f);
             anim.Play(w.attackClip, true);
             yield return Wait(TimeToFrame(w.attackClip, 2));
@@ -481,8 +482,10 @@ namespace Yowol
             parrySucceeded = true;
             parryIncoming = info.amount;
             parryAttacker = info.source != null ? info.source.GetComponentInParent<Health>() : null;
-            SkillFx("SwordHit", (Vector2)transform.position + new Vector2(pc.FacingSign * 0.6f, 1.2f), false, 0.9f);
+            Vector2 blockPoint = (Vector2)transform.position + new Vector2(pc.FacingSign * 0.6f, 1.2f);
+            SkillFx("SwordHit", blockPoint, false, 0.9f);
             AudioHub.Sfx(GameAssets.I.sfxHit, 1f);
+            ParryFeedback.Play(blockPoint, pc.FacingSign);   // 성공 순간 연출: 정지 → 슬로우, 섬광, 줌 펀치
             return true;
         }
 

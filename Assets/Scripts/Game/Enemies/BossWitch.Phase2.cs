@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.Rendering.Universal;
 using System.Collections;
 using System.Collections.Generic;
@@ -77,7 +77,7 @@ namespace Yowol
             if (pc != null) pc.Health.GrantInvulnerability(1.5f);
             anim.Play("Boss_Float", true);
             ui?.ShowBoss(string.IsNullOrEmpty(phase2Name) ? bossName : phase2Name, health);
-            ui?.ShowWarning("Å½½ÄÀÇ ÈûÀÌ ±ú¾î³³´Ï´Ù - È¥µ·ÀÌ °¢¼ºÇÕ´Ï´Ù", 2.4f);
+            ui?.ShowWarning("íƒì‹ì˜ í˜ì´ ê¹¨ì–´ë‚©ë‹ˆë‹¤ - í˜¼ëˆì´ ê°ì„±í•©ë‹ˆë‹¤", 2.4f);
             AudioHub.Sfx(GameAssets.I.sfxBossCast, 1f);
             AudioHub.Sfx(GameAssets.I.sfxExplosion, 0.8f);
             Fx.Flash(transform.position, phase2Color, 18f, 4f, 1.2f);
@@ -161,9 +161,9 @@ namespace Yowol
         }
 
         string GuideName => StageController.Current != null && !string.IsNullOrEmpty(StageController.Current.guideName)
-            ? StageController.Current.guideName : "ÀíºûÀÇ ºÒ";
+            ? StageController.Current.guideName : "ì¿ë¹›ì˜ ë¶ˆ";
 
-        // ================================================================ phase 2: Å½½ÄÀÇ ·¹ÀÌÀú (instant kill)
+        // ================================================================ phase 2: íƒì‹ì˜ ë ˆì´ì € (instant kill)
 
         int ZoneOf(float x)
         {
@@ -232,7 +232,7 @@ namespace Yowol
                 {
                     var pc = PlayerController.Instance;
                     Fx.Flash(PlayerCenter, phase2Color, 6f, 4f, 0.6f);
-                    pc.Health.Kill();      // Áï»ç - ignores invulnerability frames
+                    pc.Health.Kill();      // ì¦‰ì‚¬ - ignores invulnerability frames
                 }
                 yield return null;
             }

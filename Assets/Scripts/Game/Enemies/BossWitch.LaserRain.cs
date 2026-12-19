@@ -1,7 +1,7 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine.Rendering.Universal; // Light2D(ºû)¸¦ ¾²´Ï±î ÇÊ¿ä
+using UnityEngine.Rendering.Universal; // Light2D(ë¹›)ë¥¼ ì“°ë‹ˆê¹Œ í•„ìš”
 
 namespace Yowol
 {

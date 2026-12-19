@@ -21,6 +21,9 @@ namespace Yowol
         Vector3 velocity;
         float lookX;
         float shakeAmp, shakeUntil, shakeDur;
+        // 줌 펀치(순간 확대) 상태
+        float punchAmount, punchStart, punchDur, punchBaseSize;
+        bool punching;
 
         void Awake()
         {
@@ -37,6 +40,18 @@ namespace Yowol
                 Instance.shakeDur = duration;
                 Instance.shakeUntil = Time.unscaledTime + duration;
             }
+        }
+
+        /// <summary>카메라를 amount 비율만큼 순간 확대했다가 duration 동안 원래대로 되돌린다. (예: 0.12 = 12%)</summary>
+        public static void Punch(float amount, float duration = 0.3f)
+        {
+            if (Instance == null) return;
+            var r = Instance;
+            if (!r.punching) r.punchBaseSize = r.cam.orthographicSize;   // 펀치 전 원래 크기 기억
+            r.punching = true;
+            r.punchAmount = amount;
+            r.punchDur = Mathf.Max(0.01f, duration);
+            r.punchStart = Time.unscaledTime;
         }
 
         public void SnapToTarget()
@@ -74,6 +89,17 @@ namespace Yowol
                 var p = Vector3.SmoothDamp(transform.position - ShakeOffsetLast, goal, ref velocity, smoothTime);
                 ShakeOffsetLast = Vector3.zero;
                 transform.position = p;
+            }
+            if (punching)
+            {
+                float t = (Time.unscaledTime - punchStart) / punchDur;
+                if (t >= 1f) { cam.orthographicSize = punchBaseSize; punching = false; }
+                else
+                {
+                    float k = 1f - t;                 // 처음에 확 당겼다가
+                    k = k * k * (3f - 2f * k);        // 부드럽게 풀림 (smoothstep)
+                    cam.orthographicSize = punchBaseSize * (1f - punchAmount * k);
+                }
             }
             if (Time.unscaledTime < shakeUntil)
             {

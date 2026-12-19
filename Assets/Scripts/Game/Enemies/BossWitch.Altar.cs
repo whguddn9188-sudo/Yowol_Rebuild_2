@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.Rendering.Universal;
 using System.Collections;
 using System.Collections.Generic;
@@ -18,7 +18,7 @@ namespace Yowol
             GameUI.Instance?.SetCounter("");
             anim.Play("Boss_Cast", true);
             AudioHub.Sfx(GameAssets.I.sfxBossCast, 1f);
-            GameUI.Instance?.ShowWarning("È¥µ·ÀÌ ¸·´ëÇÑ ÈûÀ» ¸ğÀ¾´Ï´Ù! Á¦ÇÑ ½Ã°£ ¾È¿¡ Á¦´ÜÀ» ÆÄ±«ÇÏ¼¼¿ä!", 3f);
+            GameUI.Instance?.ShowWarning("í˜¼ëˆì´ ë§‰ëŒ€í•œ í˜ì„ ëª¨ìë‹ˆë‹¤! ì œí•œ ì‹œê°„ ì•ˆì— ì œë‹¨ì„ íŒŒê´´í•˜ì„¸ìš”!", 3f);
 
             Vector2 from = transform.position, center = new Vector2((arenaMinX + arenaMaxX) * 0.5f, groundY + hoverHeight + 1.6f);
             for (float t = 0; t < 1f; t += Time.deltaTime) { rb.MovePosition(Vector2.Lerp(from, center, t)); yield return null; }
@@ -49,8 +49,8 @@ namespace Yowol
 
             if (altars.Exists(a => a != null && a.activeSelf))
             {
-                // failure: Å½½Ä - the player is devoured
-                GameUI.Instance?.ShowWarning("Å½½Ä - È¥µ·ÀÌ ¸ğµç °ÍÀ» »ïÅµ´Ï´Ù", 2.5f);
+                // failure: íƒì‹ - the player is devoured
+                GameUI.Instance?.ShowWarning("íƒì‹ - í˜¼ëˆì´ ëª¨ë“  ê²ƒì„ ì‚¼í‚µë‹ˆë‹¤", 2.5f);
                 Fx.Flash(transform.position, soulColor, 30f, 6f, 1.2f);
                 CameraRig.Shake(0.9f, 1.2f);
                 AudioHub.Sfx(GameAssets.I.sfxExplosion, 1f, 0f);

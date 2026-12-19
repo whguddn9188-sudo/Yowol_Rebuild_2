@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using System.Collections;
 using UnityEngine.Rendering.Universal;
 
@@ -169,7 +169,7 @@ namespace Yowol
 
         IEnumerator SpecialChainLife(GameObject chain, SpriteRenderer links, Transform tip, BoxCollider2D col, float len)
         {
-            GameUI.Instance?.SetCounter($"ÇØ°ñ »ç½½À» °ø°İÇÏ¼¼¿ä  {chainHits} / {RequiredHits}");
+            GameUI.Instance?.SetCounter($"í•´ê³¨ ì‚¬ìŠ¬ì„ ê³µê²©í•˜ì„¸ìš”  {chainHits} / {RequiredHits}");
             float life = Enraged ? 3f : 3.5f;
             for (float t = 0; t < life; t += Time.deltaTime)
             {
@@ -194,7 +194,7 @@ namespace Yowol
                     false, 0.6f, Random.Range(0f, 360f), soulColor);
             AudioHub.Sfx(GameAssets.I.sfxHit, 0.9f);
             HitStop.Do(0.04f);
-            GameUI.Instance?.SetCounter($"ÇØ°ñ »ç½½À» °ø°İÇÏ¼¼¿ä  {chainHits} / {RequiredHits}");
+            GameUI.Instance?.SetCounter($"í•´ê³¨ ì‚¬ìŠ¬ì„ ê³µê²©í•˜ì„¸ìš”  {chainHits} / {RequiredHits}");
             if (chainHits < RequiredHits) return;
 
             chainHits = 0;

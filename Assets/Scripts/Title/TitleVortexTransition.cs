@@ -1,4 +1,4 @@
-
+ï»¿
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
@@ -52,7 +52,7 @@ public class TitleVortexTransition : MonoBehaviour
 
         if (vortexImage == null || blackFade == null)
         {
-            Debug.LogError("Transition UI°¡ ¿¬°áµÇÁö ¾Ê¾Ò½À´Ï´Ù.");
+            Debug.LogError("Transition UIê°€ ì—°ê²°ë˜ì§€ ì•Šì•˜ìŠµë‹ˆë‹¤.");
             return;
         }
 
